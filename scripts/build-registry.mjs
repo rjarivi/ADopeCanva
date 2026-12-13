@@ -16,10 +16,13 @@ import { readdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
+const rootArgIdx = process.argv.indexOf('--root');
+const SUB_ROOT = rootArgIdx !== -1 && process.argv[rootArgIdx + 1] ? process.argv[rootArgIdx + 1] : '';
+const ROOT = SUB_ROOT ? join(REPO_ROOT, SUB_ROOT) : REPO_ROOT;
 const TOOLS_DIR = join(ROOT, 'tools');
 const OUT_PATH = join(ROOT, 'utils/toolRegistry.generated.ts');
-const SITEMAP_PATH = join(ROOT, 'public/sitemap.xml');
+const SITEMAP_PATH = join(REPO_ROOT, 'public/sitemap.xml');
 const DASHBOARD_PATH = join(ROOT, 'views/Dashboard.tsx');
 
 const CATEGORIES = ['Video', 'Audio', 'Image', 'Docs', 'Text', 'Developer'];
@@ -177,4 +180,6 @@ if (failures.length) {
     process.exit(1);
 }
 emitRegistry(tools);
-emitSitemap(dashIds, tools);
+if (!SUB_ROOT) {
+    emitSitemap(dashIds, tools);
+}

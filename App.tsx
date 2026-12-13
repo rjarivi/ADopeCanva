@@ -3,7 +3,7 @@ import { FocusedModeCtx } from './contexts/FocusedMode';
 import { useFocusedMode } from './contexts/FocusedMode';
 import { Routes, Route, useNavigate, useLocation, useParams, Navigate } from 'react-router-dom';
 import {
-    Wand2, LayoutGrid, Maximize2,
+    Wand2, LayoutGrid, Maximize2, Sparkles,
     Video, Music, Image as ImageIcon, FileText, Code, Layers, X, Type, ArrowLeftRight, ChevronLeft
 } from 'lucide-react';
 import { Dashboard, TOOLS } from './views/Dashboard';
@@ -211,6 +211,34 @@ const App = () => {
 
     // Embed Mode detection: ?embed=true
     const isEmbed = new URLSearchParams(location.search).get('embed') === 'true';
+
+    // V2 Opt-in: V1 stays default for all visitors; users who explicitly opt into V2
+    // remember their preference locally until ?v=1 or switching back from V2.
+    useEffect(() => {
+        if (isEmbed) return;
+        try {
+            const params = new URLSearchParams(location.search);
+            if (params.get('v') === '1') {
+                localStorage.setItem('adopecanva_ui_version', 'v1');
+                return;
+            }
+            if (localStorage.getItem('adopecanva_ui_version') === 'v2') {
+                const v2Path = location.pathname === '/studio'
+                    ? '/canvas'
+                    : (location.pathname === '/' ? '' : location.pathname);
+                window.location.replace(`/v2${v2Path}${location.search}`);
+            }
+        } catch { /* private mode */ }
+    }, [isEmbed, location.pathname, location.search]);
+
+    const switchToV2 = useCallback(() => {
+        try { localStorage.setItem('adopecanva_ui_version', 'v2'); } catch { /* private mode */ }
+        const v2Path = location.pathname === '/studio'
+            ? '/canvas'
+            : (location.pathname === '/' ? '' : location.pathname);
+        window.location.href = `/v2${v2Path}${location.search}`;
+    }, [location.pathname, location.search]);
+
     // Studio Phase 0 gate: ?beta=studio unlocks once, then persists locally.
     let studioBeta = false;
     try {
@@ -361,12 +389,21 @@ const App = () => {
                                         <span className="inline-block px-3 py-1 rounded-full text-indigo-300 text-[11px] font-bold tracking-wide uppercase mb-4 border" style={{ background: 'rgba(79,70,229,0.15)', borderColor: 'rgba(79,70,229,0.3)' }}>New</span>
                                         <h2 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-tight">Pro Image Editor</h2>
                                         <p className="text-zinc-500 text-sm mb-6 leading-relaxed">Layers, filters, and professional tools — all in your browser. No installs, no uploads.</p>
-                                        <button
-                                            onClick={() => navigate('/image-editor')}
-                                            className="bg-zinc-100 text-indigo-950 px-5 py-2 rounded-lg text-sm font-bold hover:bg-white transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5" style={{ boxShadow: '0 8px 32px rgba(79,70,229,0.3)' }}
-                                        >
-                                            Try it out
-                                        </button>
+                                        <div className="flex flex-wrap items-center gap-3">
+                                            <button
+                                                onClick={() => navigate('/image-editor')}
+                                                className="bg-zinc-100 text-indigo-950 px-5 py-2 rounded-lg text-sm font-bold hover:bg-white transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5" style={{ boxShadow: '0 8px 32px rgba(79,70,229,0.3)' }}
+                                            >
+                                                Try it out
+                                            </button>
+                                            <button
+                                                onClick={switchToV2}
+                                                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-indigo-200 border border-indigo-500/40 bg-indigo-500/15 hover:bg-indigo-500/25 hover:text-white transition-all"
+                                            >
+                                                <Sparkles size={15} className="text-indigo-300" />
+                                                Try V2 Preview
+                                            </button>
+                                        </div>
                                     </div>
 
                                     {/* Quick stats strip */}
@@ -408,6 +445,8 @@ const App = () => {
                                     <button onClick={() => navigate('/category/docs')} className="hover:text-zinc-300 hover:underline">PDF & Docs</button>
                                     <span>•</span>
                                     <button onClick={() => navigate('/studio')} className="hover:text-zinc-300 hover:underline">Studio</button>
+                                    <span>•</span>
+                                    <button onClick={switchToV2} className="text-indigo-400 hover:text-indigo-300 hover:underline font-medium">Try V2 Preview</button>
                                 </div>
                                 <div className="mt-6 flex flex-col items-center gap-4">
                                     <img src="/ADC-Footer.png" alt="AdopeCanva Logo" className="h-8 opacity-100 hover:drop-shadow-[0_0_12px_rgba(79,70,229,0.6)] transition-all" />
@@ -502,7 +541,7 @@ const App = () => {
         <div className="flex flex-col h-screen overflow-hidden bg-background text-zinc-100 font-sans selection:bg-primary/30">
 
             {/* Header — hidden in focused/presentation mode */}
-            {!toolFocused && <header className="h-16 border-b border-zinc-800 flex items-center justify-between px-4 md:px-8 bg-background/95 backdrop-blur-md z-40 shrink-0 gap-4">
+            {!toolFocused && <header className="h-16 border-b border-zinc-800 flex items-center justify-between px-4 md:px-6 bg-background/95 backdrop-blur-md z-40 shrink-0 gap-3">
                 {/* Brand */}
                 <div
                     className="flex items-center gap-3 cursor-pointer group select-none shrink-0"
@@ -527,7 +566,7 @@ const App = () => {
                                     <button
                                         key={cat}
                                         onClick={() => handleCategoryClick(cat)}
-                                        className={`flex items-center gap-2 px-3 lg:px-4 py-1.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap border ${activeCategory === cat
+                                        className={`flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap border ${activeCategory === cat
                                             ? 'text-white'
                                             : 'text-zinc-400 border-transparent hover:text-white hover:bg-zinc-800/50'
                                             }`}
@@ -535,7 +574,7 @@ const App = () => {
                                     >
                                         <Icon size={16} />
                                         <span>{cat}</span>
-                                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden lg:inline-block ${activeCategory === cat ? 'bg-white/15 text-white/80' : 'bg-zinc-800 text-zinc-500'}`}>
+                                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden 2xl:inline-block ${activeCategory === cat ? 'bg-white/15 text-white/80' : 'bg-zinc-800 text-zinc-500'}`}>
                                             {count}
                                         </span>
                                     </button>
@@ -547,24 +586,36 @@ const App = () => {
                     <div id="studio-header-target" className="flex-1 flex items-center justify-center gap-4 min-w-0" />
                 )}
 
-                {/* Mode Switcher */}
-                <div className="bg-zinc-900 p-1 rounded-lg border border-zinc-800 flex items-center shrink-0">
+                {/* V2 Opt-in + Mode Switcher */}
+                <div className="flex items-center gap-2 shrink-0">
                     <button
-                        onClick={() => navigate('/')}
-                        className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-all border ${!isProMode ? 'text-white' : 'text-zinc-400 border-transparent hover:text-white'}`}
-                        style={!isProMode ? { background: 'rgba(79,70,229,0.15)', borderColor: 'rgba(79,70,229,0.3)', color: '#fff', boxShadow: '0 4px 12px rgba(79,70,229,0.15)' } : undefined}
+                        type="button"
+                        onClick={switchToV2}
+                        title="Switch to AdopeCanva V2 preview (new UI + Node Canvas)"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-indigo-200 border border-indigo-500/35 bg-indigo-500/15 hover:bg-indigo-500/25 hover:text-white transition-all whitespace-nowrap"
                     >
-                        <LayoutGrid size={14} />
-                        <span className="hidden sm:inline">Tools</span>
+                        <Sparkles size={13} className="text-indigo-300" />
+                        <span>Try V2</span>
                     </button>
-                    <button
-                        onClick={() => navigate('/studio')}
-                        className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-all border ${isProMode ? 'text-white' : 'text-zinc-400 border-transparent hover:text-white'}`}
-                        style={isProMode ? { background: 'rgba(79,70,229,0.15)', borderColor: 'rgba(79,70,229,0.3)', color: '#fff', boxShadow: '0 4px 12px rgba(79,70,229,0.15)' } : undefined}
-                    >
-                        <Wand2 size={14} />
-                        <span className="hidden sm:inline">Studio</span>
-                    </button>
+
+                    <div className="bg-zinc-900 p-1 rounded-lg border border-zinc-800 flex items-center shrink-0">
+                        <button
+                            onClick={() => navigate('/')}
+                            className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-all border ${!isProMode ? 'text-white' : 'text-zinc-400 border-transparent hover:text-white'}`}
+                            style={!isProMode ? { background: 'rgba(79,70,229,0.15)', borderColor: 'rgba(79,70,229,0.3)', color: '#fff', boxShadow: '0 4px 12px rgba(79,70,229,0.15)' } : undefined}
+                        >
+                            <LayoutGrid size={14} />
+                            <span className="hidden sm:inline">Tools</span>
+                        </button>
+                        <button
+                            onClick={() => navigate('/studio')}
+                            className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-all border ${isProMode ? 'text-white' : 'text-zinc-400 border-transparent hover:text-white'}`}
+                            style={isProMode ? { background: 'rgba(79,70,229,0.15)', borderColor: 'rgba(79,70,229,0.3)', color: '#fff', boxShadow: '0 4px 12px rgba(79,70,229,0.15)' } : undefined}
+                        >
+                            <Wand2 size={14} />
+                            <span className="hidden sm:inline">Studio</span>
+                        </button>
+                    </div>
                 </div>
             </header>}
 

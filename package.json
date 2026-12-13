@@ -7,9 +7,10 @@
   "scripts": {
     "dev": "vite",
     "prebuild": "npm run registry:build",
-    "build": "vite build",
-    "typecheck": "tsc --noEmit",
-    "registry:build": "node scripts/build-registry.mjs",
+    "build": "vite build && npm run build:v2",
+    "build:v2": "vite build --config v2/vite.config.ts",
+    "typecheck": "tsc --noEmit && tsc -p v2/tsconfig.json --noEmit",
+    "registry:build": "node scripts/build-registry.mjs && node scripts/build-registry.mjs --root v2",
     "audit:permissions": "node scripts/permission-audit.mjs",
     "audit:csp": "node scripts/audit-csp.mjs",
     "new:tool": "node scripts/new-tool.mjs",
@@ -21,6 +22,7 @@
     "pages:deploy": "npm run deploy"
   },
   "dependencies": {
+    "@dagrejs/dagre": "^3.1.5",
     "@ffmpeg/ffmpeg": "^0.12.10",
     "@ffmpeg/util": "^0.12.1",
     "@google/genai": "^2.27.0",
@@ -30,6 +32,7 @@
     "@hyperframes/studio": "0.8.137",
     "@types/js-yaml": "^4.0.9",
     "@types/papaparse": "^5.5.2",
+    "@xyflow/react": "^13.1.0",
     "docx": "^9.5.1",
     "dom": "^0.0.3",
     "epubjs": "^0.3.93",
