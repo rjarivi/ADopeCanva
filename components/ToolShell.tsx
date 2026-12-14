@@ -100,6 +100,13 @@ export const ToolShell: React.FC<ToolShellProps> = ({
                         {footer}
                     </div>
                 )}
+                <div className="flex-none max-w-4xl mx-auto w-full mt-5 pt-3 border-t border-zinc-900 flex items-center justify-between text-[11px] text-zinc-500">
+                    <span className="inline-flex items-center gap-1.5">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        Ready · Processed in your browser · 0 server bytes
+                    </span>
+                    <span className="hidden sm:inline text-zinc-600">Tip: Drag &amp; drop or press Ctrl+V to paste</span>
+                </div>
             </div>
         );
     }

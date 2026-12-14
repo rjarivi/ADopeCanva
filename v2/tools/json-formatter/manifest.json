@@ -2,7 +2,7 @@
   "id": "json-formatter",
   "title": "JSON Formatter",
   "description": "Validate, format, and sort JSON with error positions.",
-  "category": "Developer",
+  "category": "Data",
   "icon": "FileJson",
   "guideTitle": "How to format and validate JSON",
   "guideContent": "Paste JSON to beautify or minify it, sort object keys, choose your indentation style, and get precise line/column positions when the input is invalid. Everything runs locally in your browser.",

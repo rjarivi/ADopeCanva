@@ -1,0 +1,24 @@
+{
+  "id": "regex-tester",
+  "title": "Regex Tester",
+  "description": "Test regular expressions with live match highlighting, capture groups, and replace preview.",
+  "category": "Developer",
+  "icon": "Regex",
+  "popular": true,
+  "keywords": ["regex tester", "regular expression", "regex debugger", "regex replace", "capture groups"],
+  "guideTitle": "How to test and debug regular expressions",
+  "guideContent": "Enter a pattern and flags (g, i, m, s), test against sample text with real-time match highlighting, inspect capture groups and indices, or preview string replacements locally.",
+  "faqs": [
+    {
+      "question": "Which regex engine does it use?",
+      "answer": "It uses your browser's native ECMAScript RegExp engine with full Unicode and lookbehind support."
+    }
+  ],
+  "specs": [
+    { "label": "Flags", "value": "g, i, m, s, u" },
+    { "label": "Presets", "value": "Email, URL, IPv4, Date, Hex" },
+    { "label": "Privacy", "value": "100% On-Device" }
+  ],
+  "privacyNotes": "Evaluated locally with native JavaScript RegExp — zero server requests.",
+  "permissions": { "network": [] }
+}

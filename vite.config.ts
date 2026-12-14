@@ -1,4 +1,5 @@
 import path from 'path';
+import fs from 'fs';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -48,6 +49,36 @@ export default defineConfig(({ mode }) => {
               res.setHeader('Cross-Origin-Embedder-Policy', 'unsafe-none');
             }
             next();
+          });
+        },
+      },
+      {
+        name: 'serve-v2-in-dev',
+        enforce: 'pre',
+        configureServer(server) {
+          const v2Dist = path.resolve(__dirname, 'dist/v2');
+          const mimeTypes: Record<string, string> = {
+            '.html': 'text/html; charset=utf-8',
+            '.js': 'application/javascript; charset=utf-8',
+            '.css': 'text/css; charset=utf-8',
+            '.json': 'application/json; charset=utf-8',
+            '.svg': 'image/svg+xml',
+            '.png': 'image/png',
+            '.mjs': 'application/javascript; charset=utf-8',
+          };
+          server.middlewares.use((req, res, next) => {
+            const rawUrl = (req.url || '').split('?')[0];
+            if (!rawUrl.startsWith('/v2')) return next();
+            if (!fs.existsSync(path.join(v2Dist, 'index.html'))) return next();
+
+            const rel = rawUrl.replace(/^\/v2\/?/, '');
+            const candidate = path.join(v2Dist, rel);
+            const target = rel && fs.existsSync(candidate) && fs.statSync(candidate).isFile()
+              ? candidate
+              : path.join(v2Dist, 'index.html');
+            const ext = path.extname(target);
+            res.setHeader('Content-Type', mimeTypes[ext] || 'application/octet-stream');
+            fs.createReadStream(target).pipe(res);
           });
         },
       },

@@ -1,0 +1,27 @@
+{
+  "id": "file-inspector",
+  "title": "File Inspector",
+  "description": "Inspect magic bytes, hex dump, SHA-256 checksum, and metadata for any file locally.",
+  "category": "Developer",
+  "icon": "FileSearch",
+  "keywords": ["file inspector", "magic bytes", "hex viewer", "file signature", "sha256", "mime detector"],
+  "guideTitle": "How to inspect file signatures and metadata",
+  "guideContent": "Add any file to read its first bytes (magic signature), inspect a clean hex/ASCII dump, verify its true format regardless of extension, and compute its SHA-256 fingerprint locally.",
+  "faqs": [
+    {
+      "question": "Why check magic bytes instead of the file extension?",
+      "answer": "File extensions can be renamed or missing. Magic bytes reveal the true binary signature (e.g. PDF, PNG, ZIP, MP4, ELF)."
+    },
+    {
+      "question": "Does this send my file anywhere?",
+      "answer": "Never. Only your browser reads the file slice and computes the checksum."
+    }
+  ],
+  "specs": [
+    { "label": "Hex View", "value": "First 512 bytes + ASCII" },
+    { "label": "Checksum", "value": "SHA-256 (WebCrypto)" },
+    { "label": "Privacy", "value": "0 Server Bytes" }
+  ],
+  "privacyNotes": "Reads file bytes locally with File.slice and crypto.subtle.digest.",
+  "permissions": { "network": [] }
+}

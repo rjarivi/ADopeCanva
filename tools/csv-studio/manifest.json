@@ -1,0 +1,28 @@
+{
+  "id": "csv-studio",
+  "title": "CSV Studio",
+  "description": "Profile, clean, deduplicate, and chart CSV/TSV files right in your browser.",
+  "category": "Docs",
+  "icon": "Table2",
+  "popular": true,
+  "keywords": ["csv editor", "csv cleaner", "csv chart", "tsv", "deduplicate csv", "csv to json"],
+  "guideTitle": "How to clean and chart CSV files in your browser",
+  "guideContent": "Add any CSV or TSV file to inspect column types, missing values, and duplicate rows. Use one-click cleaning actions like Trim Whitespace, Remove Duplicates, or Find & Replace, visualize columns as Bar, Line, or Pie charts, and export clean CSV, TSV, or JSON.",
+  "faqs": [
+    {
+      "question": "Is my CSV data uploaded to a server?",
+      "answer": "Never. Parsing, cleaning, charting, and exporting all run locally in your browser memory."
+    },
+    {
+      "question": "Can I export charts from my CSV?",
+      "answer": "Yes — switch to the Chart tab to build Bar, Line, or Pie charts and export them as SVG or PNG."
+    }
+  ],
+  "specs": [
+    { "label": "Formats", "value": "CSV, TSV, JSON" },
+    { "label": "Charts", "value": "Bar, Line, Pie (SVG/PNG)" },
+    { "label": "Privacy", "value": "100% On-Device" }
+  ],
+  "privacyNotes": "Parsed and transformed locally with PapaParse — nothing leaves your device.",
+  "permissions": { "network": [] }
+}

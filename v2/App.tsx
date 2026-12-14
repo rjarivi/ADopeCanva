@@ -3,19 +3,26 @@ import { FocusedModeCtx } from './contexts/FocusedMode';
 import { useFocusedMode } from './contexts/FocusedMode';
 import { Routes, Route, useNavigate, useLocation, useParams, Navigate, Link } from 'react-router-dom';
 import {
-    Workflow, LayoutGrid, Maximize2, Search, Loader2, ArrowLeft,
+    Workflow, LayoutGrid, Search, Loader2, MoveHorizontal, Database, Star, Clapperboard,
     Video, Music, Image as ImageIcon, FileText, Code, Layers, X, Type, ArrowLeftRight, ChevronLeft
 } from 'lucide-react';
+import { PendingFileProvider } from './contexts/PendingFileContext';
+import { LocalPrivacyBadge } from './components/LocalPrivacyBadge';
+import { BuyMeCoffee } from './components/BuyMeCoffee';
+import { Settings } from './views/Settings';
+import { getWideTools, setWideTools, getFavorites, PREFS_EVENT } from './utils/localPrefs';
+import { preloadFFmpeg } from './utils/ffmpeg';
 import { Dashboard, TOOLS } from './views/Dashboard';
 import { ToolCategory } from './types';
 const NodeCanvas = lazy(() => import('./views/NodeCanvas').then(m => ({ default: m.NodeCanvas })));
+const Studio = lazy(() => import('./views/Studio').then(m => ({ default: m.Studio })));
+const VideoEditor = lazy(() => import('./views/VideoEditor').then(m => ({ default: m.VideoEditor })));
 import { Feedback } from './components/Feedback';
 import { SponsorsPanel } from './components/SponsorsPanel';
 import { AdvertisePanel } from './components/AdvertisePanel';
 import { SEOSections } from './components/SEOSections';
 import { Comparison } from './views/Comparison';
 import { ToolErrorBoundary } from './components/ToolErrorBoundary';
-import { ToolFullscreenButton } from './components/ToolFullscreenButton';
 import { SandboxedToolFrame } from './components/SandboxedToolFrame';
 import { CommandPalette } from './components/CommandPalette';
 import { SegmentedControl } from './components/ui/SegmentedControl';
@@ -45,6 +52,13 @@ const ToolRenderer = ({ setActiveCategory }: { setActiveCategory: (cat: string) 
     const { focused, setFocused } = useFocusedMode();
     const wrapRef = useRef<HTMLDivElement>(null);
     const tool = TOOLS.find(t => t.id === toolId);
+    const [wideMode, setWideMode] = useState(() => getWideTools());
+
+    useEffect(() => {
+        const sync = () => setWideMode(getWideTools());
+        window.addEventListener(PREFS_EVENT, sync);
+        return () => window.removeEventListener(PREFS_EVENT, sync);
+    }, []);
 
     if (!tool) {
         return <Navigate to="/" replace />;
@@ -69,31 +83,21 @@ const ToolRenderer = ({ setActiveCategory }: { setActiveCategory: (cat: string) 
         setActiveCategory(tool.category);
     }, [tool, setActiveCategory]);
 
-    // Exit fullscreen/focus when switching tools; record recent tool; keyboard shortcut (F).
+    // Exit focus when switching tools; record recent tool; preload FFmpeg for media tools.
     useEffect(() => {
         setFocused(false);
         recordRecentTool(tool.id);
-    }, [tool.id, setFocused]);
-
-    useEffect(() => {
-        const onKey = (e: KeyboardEvent) => {
-            const el = e.target as HTMLElement | null;
-            if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) return;
-            if (e.key === 'f' || e.key === 'F') {
-                const btn = wrapRef.current?.querySelector<HTMLButtonElement>('[data-tool-fullscreen]');
-                btn?.click();
-            }
-        };
-        window.addEventListener('keydown', onKey);
-        return () => window.removeEventListener('keydown', onKey);
-    }, []);
+        if ((tool.category === ToolCategory.VIDEO || tool.category === ToolCategory.AUDIO) && tool.id !== 'video-frame-extractor') {
+            preloadFFmpeg();
+        }
+    }, [tool.id, tool.category, setFocused]);
 
     const steps = getDefaultSteps(tool);
     const comparisonTable = getDefaultComparisonTable(tool);
 
     return (
-        <div ref={wrapRef} className={`animate-fade-in ${focused ? 'p-0' : isMobile ? 'p-0 pb-20' : 'p-4 md:p-6'}`}>
-            <div className={`${isMobile || focused ? '' : 'max-w-7xl mx-auto'}`}>
+        <div ref={wrapRef} data-wide-tools={wideMode ? 'true' : undefined} className={`animate-fade-in ${focused ? 'p-0' : isMobile ? 'p-0 pb-20' : 'p-4 md:p-6'}`}>
+            <div className={`${isMobile || focused || wideMode ? 'w-full' : 'max-w-7xl mx-auto'}`}>
                 {/* Breadcrumb / Back navigation — hidden in fullscreen */}
                 {!isMobile && !focused && (
                     <nav aria-label="Breadcrumb" className="flex items-center gap-2 mb-3 text-xs">
@@ -124,7 +128,19 @@ const ToolRenderer = ({ setActiveCategory }: { setActiveCategory: (cat: string) 
                                 <span className="max-w-[140px] truncate">{swapTool.title}</span>
                             </Link>
                         )}
-                        <ToolFullscreenButton targetRef={wrapRef} />
+                        <button
+                            type="button"
+                            onClick={() => setWideTools(!wideMode)}
+                            title={wideMode ? 'Switch to centered layout' : 'Switch to full-width layout'}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium transition-colors ${
+                                wideMode
+                                    ? 'bg-indigo-500/15 border-indigo-500/30 text-indigo-200'
+                                    : 'bg-zinc-900/80 border-white/[0.08] text-zinc-400 hover:text-white'
+                            }`}
+                        >
+                            <MoveHorizontal size={12} aria-hidden="true" />
+                            <span>{wideMode ? 'Full Width' : 'Centered'}</span>
+                        </button>
                     </nav>
                 )}
 
@@ -174,20 +190,20 @@ const ToolRenderer = ({ setActiveCategory }: { setActiveCategory: (cat: string) 
             {isMobile && !focused && (
                 <>
                     <div className="hidden">
-                        <ToolFullscreenButton targetRef={wrapRef} />
+                        <button
+                            type="button"
+                            onClick={() => setWideTools(!wideMode)}
+                            title={wideMode ? 'Switch to centered layout' : 'Switch to full-width layout'}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium transition-colors ${
+                                wideMode
+                                    ? 'bg-indigo-500/15 border-indigo-500/30 text-indigo-200'
+                                    : 'bg-zinc-900/80 border-white/[0.08] text-zinc-400 hover:text-white'
+                            }`}
+                        >
+                            <MoveHorizontal size={12} aria-hidden="true" />
+                            <span>{wideMode ? 'Full Width' : 'Centered'}</span>
+                        </button>
                     </div>
-                    <button
-                        type="button"
-                        onClick={() => {
-                            const btn = wrapRef.current?.querySelector<HTMLButtonElement>('[data-tool-fullscreen]');
-                            btn?.click();
-                        }}
-                        aria-label="Enter fullscreen"
-                        title="Fullscreen"
-                        className="fixed bottom-24 left-4 z-40 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-zinc-900/95 border border-white/15 text-zinc-300 shadow-xl backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                    >
-                        <Maximize2 size={16} aria-hidden="true" />
-                    </button>
                 </>
             )}
         </div>
@@ -199,6 +215,7 @@ const App = () => {
     const location = useLocation();
     const isMobile = useIsMobile();
     const [isCanvasMode, setIsCanvasMode] = useState(false);
+    const [isStudioMode, setIsStudioMode] = useState(false);
     const [activeCategory, setActiveCategory] = useState<string>('All');
     const [showBanner, setShowBanner] = useState(true);
     const [toolFocused, setToolFocused] = useState(false);
@@ -223,7 +240,14 @@ const App = () => {
     // Embed Mode detection: ?embed=true
     const isEmbed = new URLSearchParams(location.search).get('embed') === 'true';
 
-    const categories = ['All', ...Object.values(ToolCategory)];
+    const categories = ['All', 'Pinned', ...Object.values(ToolCategory)];
+    const [favoritesCount, setFavoritesCount] = useState(() => getFavorites().length);
+
+    useEffect(() => {
+        const sync = () => setFavoritesCount(getFavorites().length);
+        window.addEventListener(PREFS_EVENT, sync);
+        return () => window.removeEventListener(PREFS_EVENT, sync);
+    }, []);
 
     // Homepage Head & Structured Data Management
     useEffect(() => {
@@ -274,14 +298,11 @@ const App = () => {
         }
         setToolFocused(false);
 
-        if (location.pathname === '/canvas') {
-            setIsCanvasMode(true);
-        } else {
-            setIsCanvasMode(false);
-        }
+        setIsCanvasMode(location.pathname === '/canvas');
+        setIsStudioMode(location.pathname === '/studio' || location.pathname === '/video-editor');
 
         if (location.pathname === '/') {
-            setActiveCategory('All');
+            setActiveCategory((prev) => (prev === 'Pinned' ? 'Pinned' : 'All'));
         } else if (location.pathname.startsWith('/category/')) {
             const catPart = location.pathname.split('/')[2]?.toLowerCase();
             if (catPart === 'dev' || catPart === 'developer') {
@@ -295,7 +316,7 @@ const App = () => {
 
     const handleCategoryClick = (cat: string) => {
         setActiveCategory(cat);
-        if (cat === 'All') {
+        if (cat === 'All' || cat === 'Pinned') {
             navigate('/');
         } else {
             const slug = cat === ToolCategory.DEV || cat.toLowerCase() === 'developer' ? 'dev' : cat.toLowerCase();
@@ -303,17 +324,13 @@ const App = () => {
         }
     };
 
-    const switchToV1 = useCallback(() => {
-        try { localStorage.setItem('adopecanva_ui_version', 'v1'); } catch { /* private mode */ }
-        const v1Path = location.pathname === '/canvas' ? '/' : (location.pathname || '/');
-        window.location.href = `${v1Path}${location.search}`;
-    }, [location.pathname, location.search]);
-
     const getCategoryIcon = (category: string) => {
         switch (category) {
+            case 'Pinned': return Star;
             case ToolCategory.VIDEO: return Video;
             case ToolCategory.AUDIO: return Music;
             case ToolCategory.IMAGE: return ImageIcon;
+            case ToolCategory.DATA: return Database;
             case ToolCategory.DOCS: return FileText;
             case ToolCategory.TEXT: return Type;
             case ToolCategory.DEV: return Code;
@@ -407,26 +424,65 @@ const App = () => {
                                     <Link to="/category/video" className="hover:text-white hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">Video Tools</Link>
                                     <Link to="/category/docs" className="hover:text-white hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">PDF &amp; Docs</Link>
                                     <Link to="/canvas" className="hover:text-white hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">Node Canvas</Link>
-                                    <button type="button" onClick={switchToV1} className="text-zinc-300 hover:text-white hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">Back to Classic V1</button>
+                                    <Link to="/video-editor" className="hover:text-white hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">Video Studio</Link>
+                                    <Link to="/settings" className="hover:text-white hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">Settings</Link>
                                 </div>
                                 <div className="mt-6 flex flex-col items-center gap-4">
                                     <img src="/ADC-Footer.png" alt="AdopeCanva Logo" width={128} height={32} className="h-8 w-auto opacity-95 hover:opacity-100 hover:drop-shadow-[0_0_12px_rgba(79,70,229,0.5)] transition-all" />
-                                    <a
-                                        href="https://www.producthunt.com/products/a-dope-canva-omni-toolkit-locally"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900/80 border border-white/10 text-zinc-300 hover:text-orange-300 hover:border-orange-500/30 hover:bg-orange-500/10 transition-colors duration-150 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                                    >
-                                        <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M13.604 8.4h-3.405V12h3.405a1.8 1.8 0 0 0 0-3.6zM12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm1.604 14.4h-3.405V18H7.801V6h5.804a4.2 4.2 0 0 1 0 8.4z" /></svg>
-                                        Find us on Product Hunt
-                                    </a>
+                                    <div className="flex flex-wrap items-center justify-center gap-3">
+                                        <BuyMeCoffee variant="footer" />
+                                        <a
+                                            href="https://www.producthunt.com/products/a-dope-canva-omni-toolkit-locally"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900/80 border border-white/10 text-zinc-300 hover:text-orange-300 hover:border-orange-500/30 hover:bg-orange-500/10 transition-colors duration-150 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                                        >
+                                            <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M13.604 8.4h-3.405V12h3.405a1.8 1.8 0 0 0 0-3.6zM12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm1.604 14.4h-3.405V18H7.801V6h5.804a4.2 4.2 0 0 1 0 8.4z" /></svg>
+                                            Find us on Product Hunt
+                                        </a>
+                                    </div>
                                 </div>
                             </footer>
                         )}
                     </div>
                 } />
 
-                {/* Category Hubs */}
+                {/* Legacy /v2 redirect to / & Full Studio Video Editor */}
+                <Route path="/v2" element={<Navigate to="/" replace />} />
+                <Route path="/v2/*" element={<Navigate to="/" replace />} />
+                <Route
+                    path="/video-editor"
+                    element={
+                        <Suspense
+                            fallback={
+                                <div className="flex flex-col items-center justify-center min-h-[calc(100dvh-56px)] gap-3">
+                                    <Loader2 className="w-7 h-7 text-indigo-400 animate-spin" />
+                                    <p className="text-xs text-zinc-400 font-medium">Loading Full Video Editor…</p>
+                                </div>
+                            }
+                        >
+                            <VideoEditor />
+                        </Suspense>
+                    }
+                />
+                <Route
+                    path="/studio"
+                    element={
+                        <Suspense
+                            fallback={
+                                <div className="flex flex-col items-center justify-center min-h-[calc(100dvh-56px)] gap-3">
+                                    <Loader2 className="w-7 h-7 text-indigo-400 animate-spin" />
+                                    <p className="text-xs text-zinc-400 font-medium">Loading Video Studio…</p>
+                                </div>
+                            }
+                        >
+                            <Studio />
+                        </Suspense>
+                    }
+                />
+
+                {/* Category Hubs & Settings */}
+                <Route path="/settings" element={<Settings />} />
                 <Route path="/category/:category" element={<CategoryHub />} />
                 <Route path="/category/:category/:toolId" element={<ToolRenderer setActiveCategory={setActiveCategory} />} />
                 <Route path="/category/:category/:toolId/:subRoute" element={<ProgrammaticToolView setActiveCategory={setActiveCategory} />} />
@@ -498,6 +554,7 @@ const App = () => {
 
     if (isMobile) {
         return (
+            <PendingFileProvider>
             <FocusedModeCtx.Provider value={{ focused: toolFocused, setFocused: setToolFocused }}>
             <MobileLayout
                 activeCategory={activeCategory}
@@ -509,10 +566,12 @@ const App = () => {
             </MobileLayout>
             <CommandPalette isOpen={commandOpen} onClose={() => setCommandOpen(false)} tools={TOOLS} />
             </FocusedModeCtx.Provider>
+            </PendingFileProvider>
         );
     }
 
     return (
+        <PendingFileProvider>
         <FocusedModeCtx.Provider value={{ focused: toolFocused, setFocused: setToolFocused }}>
         <div className="flex flex-col h-screen overflow-hidden bg-background text-zinc-100 font-sans selection:bg-indigo-500/30">
 
@@ -530,7 +589,7 @@ const App = () => {
                 </Link>
 
                 {/* Categories Tabs - Center */}
-                {!isCanvasMode ? (
+                {!isCanvasMode && !isStudioMode ? (
                     <div className="flex-1 flex items-center justify-center min-w-0 overflow-hidden">
                         <SegmentedControl
                             ariaLabel="Tool categories"
@@ -538,15 +597,14 @@ const App = () => {
                             onChange={handleCategoryClick}
                             options={categories.map(cat => ({
                                 id: cat,
-                                label: cat,
+                                label: cat === ToolCategory.DEV ? 'Dev' : cat,
                                 icon: getCategoryIcon(cat),
-                                badge: cat === 'All'
-                                    ? TOOLS.filter(t => !t.comingSoon).length
-                                    : TOOLS.filter(t => t.category === cat && !t.comingSoon).length,
                             }))}
                             itemClassName="lg:px-3"
                         />
                     </div>
+                ) : isStudioMode ? (
+                    <div id="studio-header-target" className="flex-1 flex items-center justify-center gap-4 min-w-0" />
                 ) : (
                     <div className="flex-1 flex items-center justify-center min-w-0">
                         <span className="text-xs font-medium text-zinc-400 hidden sm:inline">
@@ -571,21 +629,10 @@ const App = () => {
 
                     <Feedback variant="header" />
 
-                    <button
-                        type="button"
-                        onClick={switchToV1}
-                        title="Switch back to Classic V1"
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-900/80 border border-white/[0.08] hover:border-white/20 text-xs font-medium text-zinc-300 hover:text-white transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                    >
-                        <ArrowLeft size={12} aria-hidden="true" />
-                        <span>V2 Beta</span>
-                        <span className="hidden xl:inline text-zinc-500">· V1</span>
-                    </button>
-
                     <div className="bg-zinc-900/80 p-1 rounded-xl border border-white/[0.08] flex items-center">
                         <Link
                             to="/"
-                            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-[background-color,color,border-color] duration-150 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${!isCanvasMode ? 'bg-indigo-500/15 border-indigo-500/30 text-white' : 'text-zinc-400 border-transparent hover:text-white'}`}
+                            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-[background-color,color,border-color] duration-150 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${!isCanvasMode && !isStudioMode ? 'bg-indigo-500/15 border-indigo-500/30 text-white' : 'text-zinc-400 border-transparent hover:text-white'}`}
                         >
                             <LayoutGrid size={13} aria-hidden="true" />
                             <span className="hidden sm:inline">Tools</span>
@@ -598,6 +645,8 @@ const App = () => {
                             <span className="hidden sm:inline">Canvas</span>
                         </Link>
                     </div>
+
+                    <LocalPrivacyBadge />
                 </div>
             </header>}
 
@@ -607,22 +656,24 @@ const App = () => {
             </main>
 
             {/* Advertise panel — floats in the left whitespace */}
-            {!isCanvasMode && !toolFocused && location.pathname === '/' && (
+            {!isCanvasMode && !isStudioMode && !toolFocused && location.pathname === '/' && (
                 <div className="hidden 2xl:block fixed top-20 pt-4 pl-4 opacity-85 hover:opacity-100 transition-opacity duration-200" style={{ left: '8px' }}>
                     <AdvertisePanel />
                 </div>
             )}
 
             {/* Sponsors panel — floats in the right whitespace */}
-            {!isCanvasMode && !toolFocused && location.pathname === '/' && (
+            {!isCanvasMode && !isStudioMode && !toolFocused && location.pathname === '/' && (
                 <div className="hidden 2xl:block fixed top-20 pt-4 pr-4 opacity-85 hover:opacity-100 transition-opacity duration-200" style={{ right: '24px' }}>
                     <SponsorsPanel />
                 </div>
             )}
 
+            {!isCanvasMode && !isStudioMode && !toolFocused && <BuyMeCoffee variant="floating" />}
             <CommandPalette isOpen={commandOpen} onClose={() => setCommandOpen(false)} tools={TOOLS} />
         </div>
         </FocusedModeCtx.Provider>
+        </PendingFileProvider>
     );
 };
 

@@ -2,9 +2,11 @@ import React, { useState, useMemo } from 'react';
 import { GENERATED_TOOLS } from '../utils/toolRegistry.generated';
 import { ToolItem, ToolCategory } from '../types';
 import {
-    Search, Scissors, Music, Video, FileText, Code, Layers, Minimize2, Edit3, Crop, ArrowRightLeft, Film, ListMusic, Eraser, Type, RefreshCcw, FileVideo, FileSpreadsheet, Maximize2, PenTool, FileCode2, FileSearch, MonitorDown, Smartphone, AudioWaveform, EyeOff, GitCompare, Palette, FileDown, SplitSquareHorizontal, Pipette, FileAudio, Stamp
+    Search, Star, Clock, Scissors, Music, Video, FileText, Code, Layers, Minimize2, Edit3, Crop, ArrowRightLeft, Film, ListMusic, Eraser, Type, RefreshCcw, FileVideo, FileSpreadsheet, Maximize2, PenTool, FileCode2, FileSearch, MonitorDown, Smartphone, AudioWaveform, EyeOff, GitCompare, Palette, FileDown, SplitSquareHorizontal, Pipette, FileAudio, Stamp
 } from 'lucide-react';
 import { Tooltip } from '../components/ui/Tooltip';
+import { UniversalDrop } from '../components/UniversalDrop';
+import { getFavorites, getRecentTools, toggleFavorite, PREFS_EVENT } from '../utils/localPrefs';
 
 const CORE_TOOLS: ToolItem[] = []; // Fully migrated — see tools/<id>/manifest.json
 
@@ -41,7 +43,18 @@ export const Dashboard: React.FC<DashboardProps> = ({ activeCategory, setActiveC
     const navigate = useNavigate();
     const isMobile = useIsMobile();
     const [searchQuery, setSearchQuery] = useState('');
+    const [favorites, setFavorites] = useState<string[]>(() => getFavorites());
+    const [recents, setRecents] = useState<string[]>(() => getRecentTools());
     const searchInputRef = useRef<HTMLInputElement>(null);
+
+    useEffect(() => {
+        const sync = () => {
+            setFavorites(getFavorites());
+            setRecents(getRecentTools());
+        };
+        window.addEventListener(PREFS_EVENT, sync);
+        return () => window.removeEventListener(PREFS_EVENT, sync);
+    }, []);
 
     // Cmd+K / Ctrl+K keyboard shortcut for search focus
     useEffect(() => {
@@ -92,8 +105,77 @@ export const Dashboard: React.FC<DashboardProps> = ({ activeCategory, setActiveC
         navigate(`/${tool.id}`);
     };
 
+    const favoriteTools = useMemo(
+        () => favorites.map(id => TOOLS.find(t => t.id === id && !t.comingSoon)).filter((t): t is ToolItem => !!t),
+        [favorites]
+    );
+
+    const recentToolsList = useMemo(
+        () => recents.map(id => TOOLS.find(t => t.id === id && !t.comingSoon)).filter((t): t is ToolItem => !!t),
+        [recents]
+    );
+
+    const showDiscoveryPanels = activeCategory === 'All' && !searchQuery.trim();
+
     return (
         <div className="space-y-6 animate-fade-in">
+            {/* Universal Drop Hero */}
+            {showDiscoveryPanels && <UniversalDrop />}
+
+            {/* Pinned & Recent Tools */}
+            {showDiscoveryPanels && (favoriteTools.length > 0 || recentToolsList.length > 0) && (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    {favoriteTools.length > 0 && (
+                        <div className="rounded-2xl bg-zinc-900/50 border border-zinc-800/60 p-4">
+                            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-amber-400 mb-3">
+                                <Star size={13} fill="currentColor" />
+                                <span>Pinned Tools</span>
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                                {favoriteTools.map(tool => {
+                                    const Icon = tool.icon;
+                                    return (
+                                        <button
+                                            key={tool.id}
+                                            type="button"
+                                            onClick={() => handleToolClick(tool)}
+                                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-950/80 border border-zinc-800 hover:border-amber-500/40 text-xs font-medium text-zinc-200 hover:text-white transition-all"
+                                        >
+                                            <Icon size={13} className="text-amber-400" />
+                                            <span>{tool.title}</span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    )}
+                    {recentToolsList.length > 0 && (
+                        <div className={`rounded-2xl bg-zinc-900/50 border border-zinc-800/60 p-4 ${favoriteTools.length === 0 ? 'lg:col-span-2' : ''}`}>
+                            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-zinc-400 mb-3">
+                                <Clock size={13} className="text-indigo-400" />
+                                <span>Recently Used</span>
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                                {recentToolsList.map(tool => {
+                                    const Icon = tool.icon;
+                                    return (
+                                        <button
+                                            key={tool.id}
+                                            type="button"
+                                            onClick={() => handleToolClick(tool)}
+                                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-950/80 border border-zinc-800 hover:border-indigo-500/40 text-xs font-medium text-zinc-300 hover:text-white transition-all"
+                                        >
+                                            <Icon size={13} className="text-indigo-400" />
+                                            <span>{tool.title}</span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    )}
+                </div>
+            )}
+
             {/* Search Bar */}
             <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -166,19 +248,38 @@ export const Dashboard: React.FC<DashboardProps> = ({ activeCategory, setActiveC
                                             </div>
                                         </Tooltip>
                                     )}
-                                    {tool.popular && (
-                                        isMobile ? (
-                                            <span className="bg-amber-500/10 text-amber-400 text-xs px-2 py-1 rounded-full border border-amber-500/20 font-medium">
-                                                Popular
-                                            </span>
-                                        ) : (
-                                            <Tooltip content="Trending among users">
+                                    <div className="flex items-center gap-1.5">
+                                        {tool.popular && (
+                                            isMobile ? (
                                                 <span className="bg-amber-500/10 text-amber-400 text-xs px-2 py-1 rounded-full border border-amber-500/20 font-medium">
                                                     Popular
                                                 </span>
-                                            </Tooltip>
-                                        )
-                                    )}
+                                            ) : (
+                                                <Tooltip content="Trending among users">
+                                                    <span className="bg-amber-500/10 text-amber-400 text-xs px-2 py-1 rounded-full border border-amber-500/20 font-medium">
+                                                        Popular
+                                                    </span>
+                                                </Tooltip>
+                                            )
+                                        )}
+                                        {!tool.comingSoon && (
+                                            <button
+                                                type="button"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    toggleFavorite(tool.id);
+                                                }}
+                                                title={favorites.includes(tool.id) ? 'Unpin tool' : 'Pin tool'}
+                                                className={`p-1.5 rounded-lg transition-colors ${
+                                                    favorites.includes(tool.id)
+                                                        ? 'text-amber-400 bg-amber-500/10'
+                                                        : 'text-zinc-600 opacity-0 group-hover:opacity-100 hover:text-zinc-300 hover:bg-zinc-800'
+                                                }`}
+                                            >
+                                                <Star size={14} fill={favorites.includes(tool.id) ? 'currentColor' : 'none'} />
+                                            </button>
+                                        )}
+                                    </div>
                                 </div>
 
                                 <div className="flex-1">

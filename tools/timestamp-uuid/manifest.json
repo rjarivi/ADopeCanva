@@ -1,0 +1,24 @@
+{
+  "id": "timestamp-uuid",
+  "title": "Timestamp & UUID Suite",
+  "description": "Convert Unix timestamps, generate bulk UUID v4 / NanoIDs, and explain cron expressions.",
+  "category": "Developer",
+  "icon": "Clock",
+  "popular": true,
+  "keywords": ["unix timestamp", "epoch converter", "uuid generator", "nanoid", "cron explainer"],
+  "guideTitle": "How to convert Unix timestamps and generate UUIDs",
+  "guideContent": "Convert Unix epoch seconds or milliseconds to ISO-8601, UTC, and local dates, generate bulk cryptographic UUID v4 or NanoID strings, and decode standard 5-field cron schedules.",
+  "faqs": [
+    {
+      "question": "Are generated UUIDs cryptographically random?",
+      "answer": "Yes — UUIDs use native crypto.randomUUID() and NanoIDs use crypto.getRandomValues()."
+    }
+  ],
+  "specs": [
+    { "label": "Timestamps", "value": "Seconds / Milliseconds / ISO" },
+    { "label": "IDs", "value": "UUID v4 & NanoID (Bulk)" },
+    { "label": "Cron", "value": "5-Field Human Explainer" }
+  ],
+  "privacyNotes": "Runs 100% locally with Web Crypto and native Intl.DateTimeFormat.",
+  "permissions": { "network": [] }
+}

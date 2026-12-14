@@ -1,0 +1,28 @@
+{
+  "id": "invoice-generator",
+  "title": "Invoice Generator",
+  "description": "Create clean PDF invoices and receipts with tax, discounts, and line items in your browser.",
+  "category": "Docs",
+  "icon": "Receipt",
+  "popular": true,
+  "keywords": ["invoice maker", "pdf invoice", "receipt generator", "freelance invoice", "bill generator"],
+  "guideTitle": "How to generate a PDF invoice privately",
+  "guideContent": "Fill in your business details, client info, line items, and optional tax or discount rates. Preview the formatted invoice live and export a crisp A4 PDF directly in your browser.",
+  "faqs": [
+    {
+      "question": "Is there any watermark on the exported PDF?",
+      "answer": "Never. Exported invoices are 100% watermark-free and free for unlimited use."
+    },
+    {
+      "question": "Are my client or financial details saved on a server?",
+      "answer": "No — everything is rendered locally via jsPDF and stays on your device."
+    }
+  ],
+  "specs": [
+    { "label": "Output", "value": "A4 PDF (jsPDF)" },
+    { "label": "Currencies", "value": "USD, EUR, GBP, INR" },
+    { "label": "Watermarks", "value": "None" }
+  ],
+  "privacyNotes": "PDF generation runs locally via jsPDF — zero client data leaves your browser.",
+  "permissions": { "network": [] }
+}

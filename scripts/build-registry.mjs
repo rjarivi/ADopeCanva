@@ -23,9 +23,10 @@ const ROOT = SUB_ROOT ? join(REPO_ROOT, SUB_ROOT) : REPO_ROOT;
 const TOOLS_DIR = join(ROOT, 'tools');
 const OUT_PATH = join(ROOT, 'utils/toolRegistry.generated.ts');
 const SITEMAP_PATH = join(REPO_ROOT, 'public/sitemap.xml');
+const LLMS_PATH = join(REPO_ROOT, 'public/llms.txt');
 const DASHBOARD_PATH = join(ROOT, 'views/Dashboard.tsx');
 
-const CATEGORIES = ['Video', 'Audio', 'Image', 'Docs', 'Text', 'Developer'];
+const CATEGORIES = ['Video', 'Audio', 'Image', 'Data', 'Docs', 'Text', 'Developer'];
 
 // Manifest icon names that are local aliases of a different lucide export.
 const LUCIDE_ALIASES = { ImageIcon: 'Image as ImageIcon' };
@@ -34,12 +35,14 @@ const LUCIDE_ALIASES = { ImageIcon: 'Image as ImageIcon' };
 const STATIC_ROUTES = [
     '/',
     '/guides',
+    '/settings',
     '/health',
     '/remove-bg-alternative',
     '/blog/remove-bg-alternative',
     '/category/image',
     '/category/video',
     '/category/audio',
+    '/category/data',
     '/category/docs',
     '/category/text',
     '/category/dev',
@@ -173,6 +176,47 @@ function emitSitemap(dashIds, tools) {
     console.log(`wrote ${SITEMAP_PATH} (${STATIC_ROUTES.length + toolRoutes.length} urls)`);
 }
 
+function emitLlmsTxt(tools) {
+    const active = tools.filter((t) => !t.comingSoon);
+    const byCat = new Map(CATEGORIES.map((c) => [c, []]));
+    for (const t of active) {
+        if (!byCat.has(t.category)) byCat.set(t.category, []);
+        byCat.get(t.category).push(t);
+    }
+    const catSlug = (c) => (c === 'Developer' ? 'dev' : c.toLowerCase());
+
+    const lines = [
+        '# AdopeCanva (adopecanva.com)',
+        '',
+        `Browser-native creative and utility suite (${active.length} tools). Runs locally via WebAssembly, FFmpeg, Canvas, and Web Workers — files never leave the user's device.`,
+        '',
+        '## Architecture & Guarantees',
+        '- Execution: 100% client-side (0 server bytes uploaded, works offline once loaded)',
+        '- Access: Free, no login, no watermarks, no file-count caps',
+        '- License: AGPL-3.0 open source (https://github.com/rjarivi/ADopeCanva)',
+        '- Sitemap: https://adopecanva.com/sitemap.xml',
+        '',
+        '## Site Routes',
+        '- Home & Universal Drop: https://adopecanva.com/',
+        '- AI Video Studio: https://adopecanva.com/studio',
+        '- Guides: https://adopecanva.com/guides',
+        '- Local Settings: https://adopecanva.com/settings',
+        '',
+        '## Tool Catalog',
+        '',
+    ];
+    for (const [cat, list] of byCat.entries()) {
+        if (list.length === 0) continue;
+        lines.push(`### ${cat} (${list.length}) — https://adopecanva.com/category/${catSlug(cat)}`, '');
+        for (const t of [...list].sort((a, b) => a.title.localeCompare(b.title))) {
+            lines.push(`- ${t.title} — https://adopecanva.com/${t.id} — ${t.description}`);
+        }
+        lines.push('');
+    }
+    writeFileSync(LLMS_PATH, lines.join('\n'));
+    console.log(`wrote ${LLMS_PATH} (${active.length} tool(s))`);
+}
+
 const tools = loadManifests();
 const dashIds = dashboardIds();
 if (failures.length) {
@@ -180,6 +224,5 @@ if (failures.length) {
     process.exit(1);
 }
 emitRegistry(tools);
-if (!SUB_ROOT) {
-    emitSitemap(dashIds, tools);
-}
+emitSitemap(dashIds, tools);
+emitLlmsTxt(tools);

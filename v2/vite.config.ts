@@ -8,8 +8,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, path.resolve(__dirname, '..'), '');
   return {
     root: path.resolve(__dirname),
-    base: '/v2/',
-    publicDir: false,
+    base: '/',
+    publicDir: path.resolve(__dirname, '../public'),
     envDir: path.resolve(__dirname, '..'),
     server: {
       port: 3000,
@@ -34,13 +34,29 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       react(),
       crossOriginIsolation(),
+      {
+        name: 'studio-embed-support',
+        enforce: 'pre',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            if (req.url && (req.url.startsWith('/studio.html') || req.url.startsWith('/studio-embed'))) {
+              res.removeHeader('Cross-Origin-Opener-Policy');
+              res.removeHeader('Cross-Origin-Embedder-Policy');
+              res.setHeader('Cross-Origin-Opener-Policy', 'unsafe-none');
+              res.setHeader('Cross-Origin-Embedder-Policy', 'unsafe-none');
+            }
+            next();
+          });
+        },
+      },
     ],
     build: {
-      outDir: path.resolve(__dirname, '../dist/v2'),
+      outDir: path.resolve(__dirname, '../dist'),
       emptyOutDir: true,
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
+          studio: path.resolve(__dirname, 'studio.html'),
         },
         output: {
           // Deterministic chunk names: vendors keep their URLs across

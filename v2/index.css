@@ -150,3 +150,11 @@ p {
     scroll-behavior: auto !important;
   }
 }
+
+/* Full-width tool workspace override when data-wide-tools="true" */
+[data-wide-tools="true"] .max-w-7xl,
+[data-wide-tools="true"] .max-w-6xl,
+[data-wide-tools="true"] .max-w-5xl,
+[data-wide-tools="true"] .container {
+  max-width: 100% !important;
+}

@@ -1,0 +1,28 @@
+{
+  "id": "pdf-editor",
+  "title": "PDF Editor",
+  "description": "Annotate, draw, add text, sign, reorder, rotate, and export PDFs right in your browser.",
+  "category": "Docs",
+  "icon": "FilePenLine",
+  "popular": true,
+  "keywords": ["pdf editor", "edit pdf", "sign pdf", "annotate pdf", "draw on pdf", "add text to pdf"],
+  "guideTitle": "How to edit and sign PDFs in your browser",
+  "guideContent": "Add any PDF or start from a blank A4 page. Use the toolbar to draw with Pen or Highlighter, place Text boxes, draw Shapes or Arrows, stamp a handwritten Signature, insert Images, reorder or rotate pages, edit PDF metadata, and export a standard PDF locally.",
+  "faqs": [
+    {
+      "question": "Are my PDFs uploaded to a server?",
+      "answer": "Never. Pages are rendered with PDF.js and compiled with pdf-lib entirely inside your browser."
+    },
+    {
+      "question": "Can I sign a PDF without printing it?",
+      "answer": "Yes — click Sign in the toolbar, draw your signature on the pad, and click anywhere on the page to place it."
+    }
+  ],
+  "specs": [
+    { "label": "Tools", "value": "Draw, Highlight, Text, Shapes, Sign, Image" },
+    { "label": "Pages", "value": "Reorder, Rotate, Add Blank, Delete" },
+    { "label": "Engine", "value": "PDF.js + pdf-lib (On-Device)" }
+  ],
+  "privacyNotes": "Rendered and exported 100% locally via PDF.js and pdf-lib — zero server uploads.",
+  "permissions": { "network": [] }
+}

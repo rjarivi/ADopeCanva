@@ -2,7 +2,7 @@
   "id": "spreadsheet-tools",
   "title": "Spreadsheet Converter",
   "description": "Convert Excel to CSV, JSON, HTML or vice versa.",
-  "category": "Docs",
+  "category": "Data",
   "icon": "FileSpreadsheet",
   "guideTitle": "How to convert Excel files to JSON or CSV",
   "guideContent": "Convert your spreadsheets into developer-friendly formats like JSON or universally compatible CSV files. This tool is perfect for importing data into databases, web apps, or other analysis software without expensive corporate tools.",

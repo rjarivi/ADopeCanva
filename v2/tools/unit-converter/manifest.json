@@ -1,0 +1,22 @@
+{
+  "id": "unit-converter",
+  "title": "Unit Converter",
+  "description": "Convert length, weight, temperature, data size, speed, and time units instantly.",
+  "category": "Developer",
+  "icon": "Scale",
+  "keywords": ["unit converter", "bytes to mb", "celsius to fahrenheit", "kg to lbs", "km to miles"],
+  "guideTitle": "How to convert everyday and engineering units",
+  "guideContent": "Select a category (Length, Weight, Temperature, Data Size, Speed, or Time), enter a value, and see instant conversions across all units in real time.",
+  "faqs": [
+    {
+      "question": "Does Data Size support both KB/MB and KiB/MiB?",
+      "answer": "It uses standard 1024-byte binary multiples (Bytes, KB, MB, GB, TB) plus bits."
+    }
+  ],
+  "specs": [
+    { "label": "Categories", "value": "6 (Length, Weight, Temp, Data, Speed, Time)" },
+    { "label": "Execution", "value": "Instant Client-Side Math" }
+  ],
+  "privacyNotes": "Pure in-memory math — zero network traffic.",
+  "permissions": { "network": [] }
+}

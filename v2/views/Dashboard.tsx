@@ -2,11 +2,13 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { GENERATED_TOOLS } from '../utils/toolRegistry.generated';
 import { ToolItem, ToolCategory } from '../types';
-import { Search, X, LayoutGrid, List, Clock, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Search, X, LayoutGrid, List, Clock, ArrowUpRight, Sparkles, Star } from 'lucide-react';
 import { Tooltip } from '../components/ui/Tooltip';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { getRecentToolIds } from '../utils/recentTools';
+import { UniversalDrop } from '../components/UniversalDrop';
+import { getFavorites, toggleFavorite, PREFS_EVENT } from '../utils/localPrefs';
 
 const CORE_TOOLS: ToolItem[] = []; // Fully migrated — see tools/<id>/manifest.json
 
@@ -35,6 +37,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
     const [searchParams, setSearchParams] = useSearchParams();
     const urlQuery = searchParams.get('q') ?? '';
     const [searchQuery, setSearchQuery] = useState(urlQuery);
+    const [favorites, setFavorites] = useState<string[]>(() => getFavorites());
     const [density, setDensity] = useState<'grid' | 'compact'>(() => {
         try {
             return localStorage.getItem(DENSITY_STORAGE_KEY) === 'compact' ? 'compact' : 'grid';
@@ -48,6 +51,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
     useEffect(() => {
         setSearchQuery(urlQuery);
     }, [urlQuery]);
+
+    useEffect(() => {
+        const sync = () => setFavorites(getFavorites());
+        window.addEventListener(PREFS_EVENT, sync);
+        return () => window.removeEventListener(PREFS_EVENT, sync);
+    }, []);
 
     const updateQuery = (value: string) => {
         setSearchQuery(value);
@@ -86,9 +95,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
     const filteredTools = useMemo(() => {
         let tools = activeCategory === 'All'
             ? TOOLS
-            : activeCategory === 'Media'
-                ? TOOLS.filter(t => [ToolCategory.VIDEO, ToolCategory.AUDIO, ToolCategory.IMAGE].includes(t.category))
-                : TOOLS.filter(t => t.category === activeCategory);
+            : activeCategory === 'Pinned'
+                ? TOOLS.filter(t => favorites.includes(t.id) && !t.comingSoon)
+                : activeCategory === 'Media'
+                    ? TOOLS.filter(t => [ToolCategory.VIDEO, ToolCategory.AUDIO, ToolCategory.IMAGE].includes(t.category))
+                    : TOOLS.filter(t => t.category === activeCategory);
 
         if (searchQuery.trim()) {
             const query = searchQuery.toLowerCase();
@@ -106,12 +117,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
             }
             return 0;
         });
-    }, [activeCategory, searchQuery]);
+    }, [activeCategory, searchQuery, favorites]);
 
     const showWorkbenchStrip = activeCategory === 'All' && !searchQuery.trim();
 
     return (
         <div className="space-y-6 animate-fade-in">
+            {/* Universal Drop Hero */}
+            {showWorkbenchStrip && <UniversalDrop />}
+
             {/* Search & View Toolbar */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <div className="relative flex-1">
@@ -297,11 +311,31 @@ export const Dashboard: React.FC<DashboardProps> = ({
                                             </div>
                                         </Tooltip>
                                     )}
-                                    {tool.popular && (
-                                        <span className="bg-indigo-500/10 text-indigo-300 text-[11px] px-2 py-0.5 rounded-md border border-indigo-500/25 font-medium">
-                                            Popular
-                                        </span>
-                                    )}
+                                    <div className="flex items-center gap-1.5">
+                                        {tool.popular && (
+                                            <span className="bg-indigo-500/10 text-indigo-300 text-[11px] px-2 py-0.5 rounded-md border border-indigo-500/25 font-medium">
+                                                Popular
+                                            </span>
+                                        )}
+                                        {!tool.comingSoon && (
+                                            <button
+                                                type="button"
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    e.stopPropagation();
+                                                    toggleFavorite(tool.id);
+                                                }}
+                                                title={favorites.includes(tool.id) ? 'Unpin tool' : 'Pin to favorites'}
+                                                className={`p-1.5 rounded-lg transition-colors ${
+                                                    favorites.includes(tool.id)
+                                                        ? 'text-amber-400 bg-amber-500/10'
+                                                        : 'text-zinc-500 opacity-0 group-hover:opacity-100 hover:text-zinc-200 hover:bg-zinc-800'
+                                                }`}
+                                            >
+                                                <Star size={13} fill={favorites.includes(tool.id) ? 'currentColor' : 'none'} />
+                                            </button>
+                                        )}
+                                    </div>
                                 </div>
 
                                 <div className="flex-1 min-w-0">

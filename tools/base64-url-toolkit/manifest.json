@@ -1,0 +1,24 @@
+{
+  "id": "base64-url-toolkit",
+  "title": "Base64 & URL Toolkit",
+  "description": "Encode or decode Base64, Data URIs, URLs, and HTML entities locally in your browser.",
+  "category": "Developer",
+  "icon": "Binary",
+  "popular": true,
+  "keywords": ["base64 encoder", "base64 decoder", "url encoder", "url decoder", "html entities", "file to base64"],
+  "guideTitle": "How to encode and decode Base64, URLs, and HTML entities",
+  "guideContent": "Switch between Base64, URL, and HTML Entity modes. Paste text to encode or decode UTF-8 safely, or add any file to generate a Base64 Data URI instantly on your device.",
+  "faqs": [
+    {
+      "question": "Does Base64 support Unicode/emoji?",
+      "answer": "Yes — text is encoded via TextEncoder/TextDecoder UTF-8 bytes so emojis and non-ASCII characters never break."
+    }
+  ],
+  "specs": [
+    { "label": "Modes", "value": "Base64, URL, HTML Entities" },
+    { "label": "File Input", "value": "File → Base64 Data URI" },
+    { "label": "Privacy", "value": "0 Server Bytes" }
+  ],
+  "privacyNotes": "All encoding and decoding happens in-memory with native browser APIs.",
+  "permissions": { "network": [] }
+}

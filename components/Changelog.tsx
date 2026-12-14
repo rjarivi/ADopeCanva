@@ -14,6 +14,42 @@ interface ChangeEntry {
 
 const CHANGES: ChangeEntry[] = [
     {
+        version: '1.24.0',
+        date: 'Dec 13, 2026',
+        items: [
+            {
+                icon: Sparkles,
+                title: '7 New Tools: Images to PDF, Regex Tester, Base64/URL, Timestamp/UUID, WCAG Contrast, CSS Glass & Unit Converter',
+                description: 'Added Images to PDF (multi-page PNG/JPG/WebP to A4/Letter/Fit PDF), Regex Tester (live highlight, capture groups, presets), Base64 & URL Toolkit (UTF-8 + File-to-Base64 + HTML entities), Timestamp & UUID Suite (epoch, bulk UUID v4/NanoID, cron explainer), WCAG Contrast Checker (AA/AAA), CSS Shadow & Glass Generator, and Unit Converter.',
+                type: 'feature'
+            },
+            {
+                icon: FileDown,
+                title: 'Interactive PDF Editor (/pdf-editor)',
+                description: 'Launched a full 3-pane PDF Editor with freehand Pen, Highlighter, Text boxes, Shapes, handwritten Signature pad, Image insertion, page reordering/rotation/blank-page insertion, PDF metadata editing, and 100% on-device export via PDF.js + pdf-lib.',
+                type: 'feature'
+            },
+            {
+                icon: Maximize2,
+                title: 'Local Settings Page (/settings), Full-Width Workspaces & Buy Me a Coffee',
+                description: 'Added a dedicated /settings page for managing workspace width (Full Width vs Centered), interface version, recent-tool tracking, pinned tools, and local browser storage with one-click reset. Added a floating bottom-left Buy Me a Coffee button with a full-viewport QR modal.',
+                type: 'update'
+            },
+            {
+                icon: Rocket,
+                title: 'Universal Drop, Global Ctrl+K Palette, Pinned Tools & On-Device Badge',
+                description: 'Added a homepage Universal Drop hero that auto-detects images, PDFs, video, audio, CSV, JSON, and ZIP files and hands them straight into the matching tool. Added a global Ctrl+K Command Palette modal, local-only Pinned/Recent tool strips, generalized Ctrl+V paste across ToolShell dropzones, and an interactive On-Device · 0 Server Bytes header badge.',
+                type: 'feature'
+            },
+            {
+                icon: Layers,
+                title: '5 New Tools: CSV Studio, Security Toolkit, ZIP Studio, Invoice Generator & File Inspector',
+                description: 'Launched CSV Studio (profiling, cleaning, deduplication, regex find/replace, and SVG charting), Security Toolkit (high-entropy passwords/passphrases, offline JWT decoder, SHA/HMAC hashing), ZIP Studio (create & extract archives in-memory), Invoice Generator (watermark-free A4 PDF export), and File Inspector (magic bytes, hex dump, SHA-256).',
+                type: 'feature'
+            }
+        ]
+    },
+    {
         version: '1.23.7',
         date: 'Nov 24, 2026',
         items: [

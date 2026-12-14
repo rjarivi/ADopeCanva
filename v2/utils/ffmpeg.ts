@@ -5,6 +5,14 @@ import { toBlobURL } from '@ffmpeg/util';
 let ffmpeg: FFmpeg | null = null;
 let loadingPromise: Promise<FFmpeg> | null = null;
 
+/** Silently warm FFmpeg WASM in the background without blocking UI. */
+export const preloadFFmpeg = (): void => {
+    if (ffmpeg && ffmpeg.loaded) return;
+    if (!loadingPromise) {
+        getFFmpeg().catch(() => { /* ignore background preload errors */ });
+    }
+};
+
 export const getFFmpeg = async () => {
     if (ffmpeg && ffmpeg.loaded) {
         return ffmpeg;

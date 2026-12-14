@@ -4,8 +4,14 @@ import { useFocusedMode } from './contexts/FocusedMode';
 import { Routes, Route, useNavigate, useLocation, useParams, Navigate } from 'react-router-dom';
 import {
     Wand2, LayoutGrid, Maximize2, Sparkles,
-    Video, Music, Image as ImageIcon, FileText, Code, Layers, X, Type, ArrowLeftRight, ChevronLeft
+    Video, Music, Image as ImageIcon, FileText, Code, Layers, X, Type, ArrowLeftRight, ChevronLeft, Search, Star, MoveHorizontal
 } from 'lucide-react';
+import { PendingFileProvider } from './contexts/PendingFileContext';
+import { CommandPalette } from './components/CommandPalette';
+import { LocalPrivacyBadge } from './components/LocalPrivacyBadge';
+import { BuyMeCoffee } from './components/BuyMeCoffee';
+import { isFavorite, toggleFavorite, recordRecentTool, getWideTools, setWideTools, PREFS_EVENT } from './utils/localPrefs';
+import { Settings } from './views/Settings';
 import { Dashboard, TOOLS } from './views/Dashboard';
 import { ToolCategory } from './types';
 import { ComingSoon } from './views/ComingSoon';
@@ -44,11 +50,32 @@ const ToolRenderer = ({ setActiveCategory }: { setActiveCategory: (cat: string) 
     const wrapRef = useRef<HTMLDivElement>(null);
     const tool = TOOLS.find(t => t.id === toolId);
 
+    const [fav, setFav] = useState(() => (tool ? isFavorite(tool.id) : false));
+    const [wideMode, setWideMode] = useState(() => getWideTools());
+
+    useEffect(() => {
+        const syncWide = () => setWideMode(getWideTools());
+        window.addEventListener(PREFS_EVENT, syncWide);
+        return () => window.removeEventListener(PREFS_EVENT, syncWide);
+    }, []);
+
+    const toggleWideMode = () => {
+        setWideTools(!wideMode);
+    };
+
     if (!tool) {
         return <Navigate to="/" replace />;
     }
 
-    const swapTool = tool.swapId ? TOOLS.find(t => t.id === tool.swapId) : null;
+    const swapTool = tool.swapId ? TOOLS.find(t => t.swapId === tool.id || t.id === tool.swapId) : null;
+
+    useEffect(() => {
+        recordRecentTool(tool.id);
+        setFav(isFavorite(tool.id));
+        const sync = () => setFav(isFavorite(tool.id));
+        window.addEventListener(PREFS_EVENT, sync);
+        return () => window.removeEventListener(PREFS_EVENT, sync);
+    }, [tool.id]);
 
     // Set document title, meta tags, and structured data
     useEffect(() => {
@@ -90,7 +117,7 @@ const ToolRenderer = ({ setActiveCategory }: { setActiveCategory: (cat: string) 
 
     return (
         <div ref={wrapRef} className={`animate-fade-in ${focused ? 'p-0' : isMobile ? 'p-0 pb-20' : 'p-4 md:p-6'}`}>
-            <div className={`${isMobile || focused ? '' : 'max-w-7xl mx-auto'}`}>
+            <div className={`${isMobile || focused || wideMode ? 'w-full' : 'max-w-7xl mx-auto'}`}>
                 {/* Breadcrumb / Back navigation — hidden in fullscreen */}
                 {!isMobile && !focused && (
                     <div className="flex items-center gap-2 mb-4 text-sm">
@@ -114,6 +141,32 @@ const ToolRenderer = ({ setActiveCategory }: { setActiveCategory: (cat: string) 
                         <span className="text-zinc-700">/</span>
                         <span className="text-zinc-300 font-medium">{tool.title}</span>
                         <div className="flex-1" />
+                        <button
+                            type="button"
+                            onClick={() => toggleFavorite(tool.id)}
+                            title={fav ? 'Unpin from favorites' : 'Pin to favorites'}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition-all ${
+                                fav
+                                    ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+                                    : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                            }`}
+                        >
+                            <Star size={13} fill={fav ? 'currentColor' : 'none'} />
+                            <span>{fav ? 'Pinned' : 'Pin'}</span>
+                        </button>
+                        <button
+                            type="button"
+                            onClick={toggleWideMode}
+                            title={wideMode ? 'Switch to centered layout' : 'Switch to full-width layout'}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition-all ${
+                                wideMode
+                                    ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-300'
+                                    : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                            }`}
+                        >
+                            <MoveHorizontal size={13} />
+                            <span>{wideMode ? 'Full Width' : 'Centered'}</span>
+                        </button>
                         <ToolFullscreenButton targetRef={wrapRef} />
                     </div>
                 )}
@@ -164,6 +217,19 @@ const ToolRenderer = ({ setActiveCategory }: { setActiveCategory: (cat: string) 
             {isMobile && !focused && (
                 <>
                     <div className="hidden">
+                        <button
+                            type="button"
+                            onClick={toggleWideMode}
+                            title={wideMode ? 'Switch to centered layout' : 'Switch to full-width layout'}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition-all ${
+                                wideMode
+                                    ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-300'
+                                    : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                            }`}
+                        >
+                            <MoveHorizontal size={13} />
+                            <span>{wideMode ? 'Full Width' : 'Centered'}</span>
+                        </button>
                         <ToolFullscreenButton targetRef={wrapRef} />
                     </div>
                     <button
@@ -203,8 +269,21 @@ const App = () => {
     const [showBanner, setShowBanner] = useState(true);
     const [toolFocused, setToolFocused] = useState(false);
     const [toolLoading, setToolLoading] = useState(false);
+    const [paletteOpen, setPaletteOpen] = useState(false);
     const mainRef = useRef<HTMLElement>(null);
     const [prevPath, setPrevPath] = useState(location.pathname);
+
+    // Global Ctrl+K / Cmd+K Command Palette shortcut
+    useEffect(() => {
+        const onKeyDown = (e: KeyboardEvent) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                setPaletteOpen((v) => !v);
+            }
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, []);
 
     // Global failure safety net: unhandled rejections → tool-health log + GA4.
     useEffect(() => { installGlobalFailureHook(); }, []);
@@ -212,30 +291,36 @@ const App = () => {
     // Embed Mode detection: ?embed=true
     const isEmbed = new URLSearchParams(location.search).get('embed') === 'true';
 
-    // V2 Opt-in: V1 stays default for all visitors; users who explicitly opt into V2
-    // remember their preference locally until ?v=1 or switching back from V2.
+    // V2 Default: V2 is now the default experience; users who pass ?v=1 or
+    // switch back from V2 remember 'v1' locally.
     useEffect(() => {
         if (isEmbed) return;
         try {
             const params = new URLSearchParams(location.search);
-            if (params.get('v') === '1') {
+            if (params.get('v') === '1' || location.pathname.startsWith('/v2')) {
+                // Break /v2/v2/... redirect loops when V1's SPA fallback serves /v2 (e.g. local vite dev)
                 localStorage.setItem('adopecanva_ui_version', 'v1');
+                if (location.pathname.startsWith('/v2')) {
+                    navigate('/', { replace: true });
+                }
                 return;
             }
-            if (localStorage.getItem('adopecanva_ui_version') === 'v2') {
-                const v2Path = location.pathname === '/studio'
+            if (localStorage.getItem('adopecanva_ui_version') !== 'v1') {
+                const cleanPath = location.pathname.replace(/^\/v2(?=\/|$)/, '') || '/';
+                const v2Path = cleanPath === '/studio'
                     ? '/canvas'
-                    : (location.pathname === '/' ? '' : location.pathname);
+                    : (cleanPath === '/' ? '' : cleanPath);
                 window.location.replace(`/v2${v2Path}${location.search}`);
             }
         } catch { /* private mode */ }
-    }, [isEmbed, location.pathname, location.search]);
+    }, [isEmbed, location.pathname, location.search, navigate]);
 
     const switchToV2 = useCallback(() => {
         try { localStorage.setItem('adopecanva_ui_version', 'v2'); } catch { /* private mode */ }
-        const v2Path = location.pathname === '/studio'
+        const cleanPath = location.pathname.replace(/^\/v2(?=\/|$)/, '') || '/';
+        const v2Path = cleanPath === '/studio'
             ? '/canvas'
-            : (location.pathname === '/' ? '' : location.pathname);
+            : (cleanPath === '/' ? '' : cleanPath);
         window.location.href = `/v2${v2Path}${location.search}`;
     }, [location.pathname, location.search]);
 
@@ -256,7 +341,8 @@ const App = () => {
             location.pathname === '/remove-bg-alternative' ||
             isCategoryHub ||
             location.pathname === '/studio' ||
-            location.pathname === '/guides';
+            location.pathname === '/guides' ||
+            location.pathname === '/settings';
         setToolLoading(!isStaticPage);
     }
 
@@ -446,19 +532,24 @@ const App = () => {
                                     <span>•</span>
                                     <button onClick={() => navigate('/studio')} className="hover:text-zinc-300 hover:underline">Studio</button>
                                     <span>•</span>
+                                    <button onClick={() => navigate('/settings')} className="hover:text-zinc-300 hover:underline">Settings</button>
+                                    <span>•</span>
                                     <button onClick={switchToV2} className="text-indigo-400 hover:text-indigo-300 hover:underline font-medium">Try V2 Preview</button>
                                 </div>
                                 <div className="mt-6 flex flex-col items-center gap-4">
                                     <img src="/ADC-Footer.png" alt="AdopeCanva Logo" className="h-8 opacity-100 hover:drop-shadow-[0_0_12px_rgba(79,70,229,0.6)] transition-all" />
-                                    <a
-                                        href="https://www.producthunt.com/products/a-dope-canva-omni-toolkit-locally"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-800/60 border border-zinc-700/50 text-zinc-400 hover:text-orange-400 hover:border-orange-500/30 hover:bg-orange-500/10 transition-all duration-300 text-xs font-medium"
-                                    >
-                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13.604 8.4h-3.405V12h3.405a1.8 1.8 0 0 0 0-3.6zM12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm1.604 14.4h-3.405V18H7.801V6h5.804a4.2 4.2 0 0 1 0 8.4z" /></svg>
-                                        Find us on Product Hunt
-                                    </a>
+                                    <div className="flex flex-wrap items-center justify-center gap-3">
+                                        <BuyMeCoffee variant="footer" />
+                                        <a
+                                            href="https://www.producthunt.com/products/a-dope-canva-omni-toolkit-locally"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-800/60 border border-zinc-700/50 text-zinc-400 hover:text-orange-400 hover:border-orange-500/30 hover:bg-orange-500/10 transition-all duration-300 text-xs font-medium"
+                                        >
+                                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13.604 8.4h-3.405V12h3.405a1.8 1.8 0 0 0 0-3.6zM12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm1.604 14.4h-3.405V18H7.801V6h5.804a4.2 4.2 0 0 1 0 8.4z" /></svg>
+                                            Find us on Product Hunt
+                                        </a>
+                                    </div>
                                 </div>
                             </footer>
                         )}
@@ -466,6 +557,7 @@ const App = () => {
                 } />
 
                 {/* Category Hubs */}
+                <Route path="/settings" element={<Settings />} />
                 <Route path="/category/:category" element={<CategoryHub />} />
                 <Route path="/category/:category/:toolId" element={<ToolRenderer setActiveCategory={setActiveCategory} />} />
                 <Route path="/category/:category/:toolId/:subRoute" element={<ProgrammaticToolView setActiveCategory={setActiveCategory} />} />
@@ -523,6 +615,7 @@ const App = () => {
 
     if (isMobile) {
         return (
+            <PendingFileProvider>
             <FocusedModeCtx.Provider value={{ focused: toolFocused, setFocused: setToolFocused }}>
             <MobileLayout
                 activeCategory={activeCategory}
@@ -532,11 +625,14 @@ const App = () => {
 
                 {!isProMode && <Feedback />}
             </MobileLayout>
+            <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
             </FocusedModeCtx.Provider>
+            </PendingFileProvider>
         );
     }
 
     return (
+        <PendingFileProvider>
         <FocusedModeCtx.Provider value={{ focused: toolFocused, setFocused: setToolFocused }}>
         <div className="flex flex-col h-screen overflow-hidden bg-background text-zinc-100 font-sans selection:bg-primary/30">
 
@@ -586,8 +682,23 @@ const App = () => {
                     <div id="studio-header-target" className="flex-1 flex items-center justify-center gap-4 min-w-0" />
                 )}
 
-                {/* V2 Opt-in + Mode Switcher */}
+                {/* V2 Opt-in + Quick Search + Privacy Badge + Mode Switcher */}
                 <div className="flex items-center gap-2 shrink-0">
+                    <button
+                        type="button"
+                        onClick={() => setPaletteOpen(true)}
+                        title="Quick jump to any tool (Ctrl+K)"
+                        className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all whitespace-nowrap"
+                    >
+                        <Search size={13} className="text-zinc-400" />
+                        <span className="hidden lg:inline">Search</span>
+                        <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono text-zinc-500 bg-zinc-950 border border-zinc-800 rounded">
+                            Ctrl+K
+                        </kbd>
+                    </button>
+
+                    <LocalPrivacyBadge />
+
                     <button
                         type="button"
                         onClick={switchToV2}
@@ -628,6 +739,7 @@ const App = () => {
                 </div>
             </main>
 
+            {!isProMode && !toolFocused && <BuyMeCoffee variant="floating" />}
             {!isProMode && !toolFocused && <Feedback />}
 
             {/* Advertise panel — floats in the left whitespace */}
@@ -644,7 +756,9 @@ const App = () => {
                 </div>
             )}
         </div>
+        <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
         </FocusedModeCtx.Provider>
+        </PendingFileProvider>
     );
 };
 

@@ -115,6 +115,19 @@ export const CATEGORY_METAS: Record<string, CategoryMeta> = {
   },
   dev: DEV_CATEGORY_META,
   developer: DEV_CATEGORY_META,
+  data: {
+    id: 'data',
+    name: 'Data & Spreadsheet Tools',
+    category: ToolCategory.DATA,
+    title: 'Free In-Browser CSV, JSON & Spreadsheet Tools',
+    h1: 'Online Data, CSV & JSON Processing Suite',
+    description: 'Inspect, clean, format, convert, and query CSV spreadsheets, JSON payloads, and tabular data completely in your browser with zero server uploads.',
+    keywords: ['csv editor', 'json formatter', 'spreadsheet tools', 'csv to json', 'data tools online'],
+    features: ['Instant CSV & Excel Parsing', 'Tree & Schema JSON Validation', 'Column Filtering & Deduplication', '100% Local Data Privacy'],
+    faqs: [
+      { question: 'Is my CSV or JSON data uploaded anywhere?', answer: 'Never. All parsing, formatting, and conversions run strictly inside your browser tab.' }
+    ]
+  },
   converters: {
     id: 'converters',
     name: 'All Converters Matrix',
@@ -357,6 +370,12 @@ export const getDefaultSteps = (tool: ToolItem): HowToStep[] => {
         { stepNumber: 1, title: 'Open Document / PDF', description: 'Select your PDF, Word DOCX, or Spreadsheet file in the secure viewer.' },
         { stepNumber: 2, title: 'Edit, Redact or Convert', description: 'Apply redaction bars, select export pages, or convert to desired document format.' },
         { stepNumber: 3, title: 'Download Confidential File', description: 'Save processed document with 100% privacy — files never leave your computer.' }
+      ];
+    case ToolCategory.DATA:
+      return [
+        { stepNumber: 1, title: 'Add or Paste Data', description: 'Drop a CSV, XLSX, or JSON file, or paste structured data directly into the workspace.' },
+        { stepNumber: 2, title: 'Inspect, Clean & Transform', description: 'Filter rows, format JSON trees, deduplicate columns, or convert between tabular formats.' },
+        { stepNumber: 3, title: 'Export Clean Output', description: 'Download your processed CSV, JSON, or spreadsheet locally with zero server uploads.' }
       ];
     case ToolCategory.DEV:
       return [

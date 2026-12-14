@@ -1,0 +1,28 @@
+{
+  "id": "security-toolkit",
+  "title": "Security Toolkit",
+  "description": "Generate high-entropy passwords, decode JWT tokens, and compute SHA/HMAC hashes locally.",
+  "category": "Developer",
+  "icon": "ShieldCheck",
+  "popular": true,
+  "keywords": ["password generator", "jwt decoder", "sha256 hash", "hmac", "passphrase", "entropy"],
+  "guideTitle": "How to use the On-Device Security Toolkit",
+  "guideContent": "Switch between Password Generator, JWT Decoder, and Hash/HMAC Generator. Every random byte, token decode, and cryptographic digest is computed locally via the browser Web Crypto API.",
+  "faqs": [
+    {
+      "question": "Are my passwords or JWT tokens sent anywhere?",
+      "answer": "Never. Generation uses window.crypto.getRandomValues and hashing uses crypto.subtle — zero network requests."
+    },
+    {
+      "question": "Can I hash a local file?",
+      "answer": "Yes — in the Hash tab, add any file to compute its SHA-256, SHA-512, SHA-384, or SHA-1 checksum."
+    }
+  ],
+  "specs": [
+    { "label": "Entropy", "value": "crypto.getRandomValues" },
+    { "label": "Hashes", "value": "SHA-1/256/384/512, HMAC" },
+    { "label": "Privacy", "value": "100% Offline WebCrypto" }
+  ],
+  "privacyNotes": "Uses native Web Crypto API (getRandomValues & subtle.digest) — zero network traffic.",
+  "permissions": { "network": [] }
+}

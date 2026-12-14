@@ -1,0 +1,36 @@
+{
+  "id": "local-tts",
+  "title": "Local Text to Speech",
+  "description": "Generate natural speech and downloadable WAV audio 100% locally using SpeechT5 ONNX or system voices.",
+  "category": "Audio",
+  "icon": "AudioLines",
+  "popular": true,
+  "keywords": ["text to speech", "tts", "speecht5", "offline tts", "voice generator", "wav generator"],
+  "guideTitle": "How to generate speech locally in your browser",
+  "guideContent": "Type or paste your script, pick either Instant Local System Voices or the downloadable SpeechT5 Neural ONNX model (cached in your browser), preview speech, and export a clean .wav file without uploading any text to a server.",
+  "faqs": [
+    {
+      "question": "Does it send my script to any cloud TTS API?",
+      "answer": "Never. Both the SpeechT5 ONNX neural model and system speech synthesis run 100% locally on your device."
+    },
+    {
+      "question": "Can I download the generated audio?",
+      "answer": "Yes — the SpeechT5 Neural mode synthesizes a standard 16 kHz WAV file you can play and download immediately."
+    }
+  ],
+  "specs": [
+    { "label": "Neural Model", "value": "SpeechT5 + HiFi-GAN (ONNX)" },
+    { "label": "Output", "value": "16 kHz WAV Audio" },
+    { "label": "Privacy", "value": "100% On-Device" }
+  ],
+  "privacyNotes": "Downloads open-source SpeechT5 ONNX weights once to browser cache; text never leaves your device.",
+  "permissions": {
+    "network": [
+      "huggingface.co",
+      "cdn-lfs.huggingface.co",
+      "hf.co",
+      "cdn.jsdelivr.net"
+    ],
+    "npm": []
+  }
+}

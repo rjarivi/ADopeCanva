@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import type { FileData } from '../types';
+import { usePendingFile } from '../contexts/PendingFileContext';
 
 function revoke(fd: FileData | undefined): void {
     if (fd?.previewUrl?.startsWith('blob:')) {
@@ -13,7 +14,11 @@ function revoke(fd: FileData | undefined): void {
  */
 export function useToolFile(opts?: { multiple?: boolean }) {
     const multiple = opts?.multiple ?? false;
-    const [files, setFiles] = useState<FileData[]>([]);
+    const { consumePendingFile } = usePendingFile();
+    const [files, setFiles] = useState<FileData[]>(() => {
+        const pending = consumePendingFile();
+        return pending ? [pending] : [];
+    });
     const filesRef = useRef<FileData[]>([]);
     filesRef.current = files;
 

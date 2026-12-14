@@ -1,0 +1,123 @@
+# AdopeCanva (adopecanva.com)
+
+Browser-native creative and utility suite (85 tools). Runs locally via WebAssembly, FFmpeg, Canvas, and Web Workers — files never leave the user's device.
+
+## Architecture & Guarantees
+- Execution: 100% client-side (0 server bytes uploaded, works offline once loaded)
+- Access: Free, no login, no watermarks, no file-count caps
+- License: AGPL-3.0 open source (https://github.com/rjarivi/ADopeCanva)
+- Sitemap: https://adopecanva.com/sitemap.xml
+
+## Site Routes
+- Home & Universal Drop: https://adopecanva.com/
+- AI Video Studio: https://adopecanva.com/studio
+- Guides: https://adopecanva.com/guides
+- Local Settings: https://adopecanva.com/settings
+
+## Tool Catalog
+
+### Video (10) — https://adopecanva.com/category/video
+
+- Audio Replacer — https://adopecanva.com/audio-replace — Swap audio tracks in videos with volume mixing.
+- Quick Video Editor — https://adopecanva.com/quick-video-editor — Edit videos with trim, speed, and aspect ratio controls.
+- Sign to Gif — https://adopecanva.com/signature-generator — Create animated signatures and export as GIF/MP4.
+- Video Compressor — https://adopecanva.com/video-compressor — Reduce video file size efficiently.
+- Video Converter — https://adopecanva.com/video-converter — Convert MP4, MOV, AVI, GIF, MKV instantly.
+- Video Frame Extractor — https://adopecanva.com/video-frame-extractor — Grab crisp PNG/JPG frames from any video and generate a thumbnail contact sheet instantly.
+- Video to APNG — https://adopecanva.com/video-to-apng — Convert video clips to APNG animations.
+- Video to GIF — https://adopecanva.com/video-to-gif — Convert video clips to animated GIFs.
+- Video to WebP — https://adopecanva.com/video-to-webp — Convert video to animated WebP.
+- Video Trimmer — https://adopecanva.com/video-trimmer — Cut clips with frame precision and volume control.
+
+### Audio (7) — https://adopecanva.com/category/audio
+
+- Audio Converter — https://adopecanva.com/audio-converter — Convert between MP3, WAV, AAC formats.
+- Audio Extractor — https://adopecanva.com/audio-extractor — Extract crystal-clear audio, music, and voice from any video file.
+- Audio Merger — https://adopecanva.com/audio-merger — Join multiple audio files into one track.
+- Audio Trimmer — https://adopecanva.com/audio-trimmer — Trim and cut audio with waveform visualization.
+- Audio Waveform SVG — https://adopecanva.com/audio-waveform — Export your audio as a scalable SVG waveform — bars, sharp, or smooth with gradients and image masking.
+- Local Text to Speech — https://adopecanva.com/local-tts — Generate natural speech and downloadable WAV audio 100% locally using SpeechT5 ONNX or system voices.
+- Local Transcribe (Whisper) — https://adopecanva.com/local-transcribe — Transcribe audio and video to text, SRT, and VTT 100% locally using OpenAI Whisper in your browser.
+
+### Image (34) — https://adopecanva.com/category/image
+
+- APNG Maker — https://adopecanva.com/apng-maker — Create animated PNGs from image sequences.
+- APNG to GIF — https://adopecanva.com/apng-to-gif — Convert APNG files to standard GIF.
+- APNG to MP4 — https://adopecanva.com/apng-to-mp4 — Convert APNG animations to MP4 video.
+- APNG to WebP — https://adopecanva.com/apng-to-webp — Convert APNG to animated WebP.
+- AVIF to WebP — https://adopecanva.com/avif-to-webp — Convert AVIF images to WebP.
+- Color Tool — https://adopecanva.com/color-tool — Generate color palettes, verify contrast ratio, scale tints/shades, and convert color formats.
+- EXIF Metadata Stripper — https://adopecanva.com/exif-stripper — Inspect camera info, remove GPS geo-tags, and sanitize photos before sharing.
+- Favicon Generator — https://adopecanva.com/image-to-ico — Generate a full favicon bundle — ICO, PNG variants, apple-touch-icon, android icons, and webmanifest.
+- GIF Compressor — https://adopecanva.com/gif-compressor — Reduce GIF file size efficiently.
+- GIF Editor — https://adopecanva.com/gif-editor — Trim, crop, and add text to GIFs.
+- GIF Maker — https://adopecanva.com/gif-maker — Create animated GIFs from multiple images.
+- GIF to APNG — https://adopecanva.com/gif-to-apng — Convert GIF animations to APNG.
+- GIF to WebP — https://adopecanva.com/gif-to-webp — Convert GIF to animated WebP.
+- Gradient Creator — https://adopecanva.com/gradient-creator — Design linear, radial, and conic gradients and export as PNG.
+- Image Compressor — https://adopecanva.com/image-compressor — Reduce file size without losing visible quality.
+- Image Converter — https://adopecanva.com/image-converter — Batch convert images between PNG, JPG, and WebP.
+- Image Cropper — https://adopecanva.com/image-cropper — Resize and crop images for social media.
+- Image Editor — https://adopecanva.com/image-editor — Edit images with layers, filters, and text.
+- Image Resizer — https://adopecanva.com/image-resizer — Resize images with precise dimension control.
+- Image Splitter — https://adopecanva.com/image-splitter — Split wide or tall images into equal slices for seamless Instagram carousels & stories.
+- JPG to WebP — https://adopecanva.com/jpg-to-webp — Convert JPG images to WebP.
+- MNG to APNG — https://adopecanva.com/mng-to-apng — Convert MNG files to APNG.
+- Mockup Generator — https://adopecanva.com/mockup-generator — Drop your screenshot into a cinematic device frame — iPhone, Android, iPad, MacBook, Browser, or Window.
+- Palette Extractor — https://adopecanva.com/palette-extractor — Extract dominant color palettes, moods, and CSS variables from images.
+- PNG to WebP — https://adopecanva.com/png-to-webp — Convert PNG images to WebP.
+- QR Generator — https://adopecanva.com/qr-generator — Create customizable QR codes for links and text.
+- Smart BG Remover — https://adopecanva.com/bg-remover — Remove image backgrounds with Gemini AI vision matting using your own API key.
+- Social Mockup Checker — https://adopecanva.com/social-mockup-checker — Preview Instagram Stories, Reels, Feed Posts, Carousels & Ads inside a 3D phone mockup with official Meta safe zone guides.
+- WCAG Contrast Checker — https://adopecanva.com/wcag-contrast-checker — Check foreground and background color contrast ratios against WCAG AA and AAA standards.
+- WebP Maker — https://adopecanva.com/webp-maker — Create animated WebP from images.
+- WebP to GIF — https://adopecanva.com/webp-to-gif — Convert WebP to GIF animation.
+- WebP to JPG — https://adopecanva.com/webp-to-jpg — Convert WebP to JPG image.
+- WebP to MP4 — https://adopecanva.com/webp-to-mp4 — Convert WebP to MP4 video.
+- WebP to PNG — https://adopecanva.com/webp-to-png — Convert WebP to PNG image.
+
+### Data (3) — https://adopecanva.com/category/data
+
+- CSV Studio — https://adopecanva.com/csv-studio — Profile, clean, deduplicate, and chart CSV/TSV files right in your browser.
+- JSON Formatter — https://adopecanva.com/json-formatter — Validate, format, and sort JSON with error positions.
+- Spreadsheet Converter — https://adopecanva.com/spreadsheet-tools — Convert Excel to CSV, JSON, HTML or vice versa.
+
+### Docs (12) — https://adopecanva.com/category/docs
+
+- File to Markdown — https://adopecanva.com/file-to-markdown — Convert PDFs, DOCX, CSV, HTML, and more to clean Markdown.
+- Images to PDF — https://adopecanva.com/images-to-pdf — Combine PNG, JPG, and WebP images into a clean, reorderable PDF document locally.
+- Invoice Generator — https://adopecanva.com/invoice-generator — Create clean PDF invoices and receipts with tax, discounts, and line items in your browser.
+- PDF Editor — https://adopecanva.com/pdf-editor — Annotate, draw, add text, sign, reorder, rotate, and export PDFs right in your browser.
+- PDF Redactor — https://adopecanva.com/pdf-redact — Draw black bars over sensitive text. Normal or permanent true-redact mode.
+- PDF Suite — https://adopecanva.com/pdf-tools — Merge, split, or compress PDF documents.
+- PDF to JPG — https://adopecanva.com/pdf-to-jpg — Convert PDF pages to high-quality JPG images.
+- PDF to Text — https://adopecanva.com/pdf-to-text — Extract text content from PDF documents.
+- PDF Watermark & Numberer — https://adopecanva.com/pdf-watermark — Add confidential watermarks, text stamps, and page numbers to PDFs.
+- Text to PDF — https://adopecanva.com/text-to-pdf — Convert plain text to PDF documents.
+- Universal Doc Converter — https://adopecanva.com/universal-doc-converter — Convert Word, Markdown, HTML, and Images to PDF/HTML.
+- ZIP Studio — https://adopecanva.com/zip-studio — Create or extract ZIP archives right in your browser with zero server uploads.
+
+### Text (4) — https://adopecanva.com/category/text
+
+- Fancy Text Generator — https://adopecanva.com/text-tools — Generate stylish unicode text for social media.
+- Text Cleaner — https://adopecanva.com/text-cleaner — Remove repetitive phrases and clean formatting.
+- Text Compare — https://adopecanva.com/text-compare — Compare two text blocks side-by-side with highlighted diff.
+- Text Utility Suite — https://adopecanva.com/text-utilities — Word count, case converter, slug generator & more.
+
+### Developer (15) — https://adopecanva.com/category/dev
+
+- Base64 & URL Toolkit — https://adopecanva.com/base64-url-toolkit — Encode or decode Base64, Data URIs, URLs, and HTML entities locally in your browser.
+- Code Formatter — https://adopecanva.com/code-formatter — Beautify and minify JSON, HTML, CSS, and XML.
+- CSS Shadow & Glass Generator — https://adopecanva.com/css-effects-generator — Design CSS box-shadows, border-radius, and glassmorphism cards with instant CSS copy.
+- File Inspector — https://adopecanva.com/file-inspector — Inspect magic bytes, hex dump, SHA-256 checksum, and metadata for any file locally.
+- Font Previewer — https://adopecanva.com/font-previewer — Browse and preview 100+ Google Fonts with custom text and sizes.
+- HTML to Image — https://adopecanva.com/html-to-image — Write HTML & CSS in a live editor and export it as a PNG, JPEG, or WebP image.
+- Markdown Creator — https://adopecanva.com/markdown-creator — Design UI mockups using ASCII and Unicode characters for AI prompt engineering.
+- Recipe Runner — https://adopecanva.com/recipe-runner — Run community presets: video, audio, and image conversions in one click.
+- Regex Tester — https://adopecanva.com/regex-tester — Test regular expressions with live match highlighting, capture groups, and replace preview.
+- Security Toolkit — https://adopecanva.com/security-toolkit — Generate high-entropy passwords, decode JWT tokens, and compute SHA/HMAC hashes locally.
+- SVG Code to SVG — https://adopecanva.com/svg-converter — Paste SVG markup, preview it live, and download as an .svg file.
+- SVG to Code — https://adopecanva.com/svg-to-code — Upload an SVG file and extract its raw source markup.
+- Timestamp & UUID Suite — https://adopecanva.com/timestamp-uuid — Convert Unix timestamps, generate bulk UUID v4 / NanoIDs, and explain cron expressions.
+- Unit Converter — https://adopecanva.com/unit-converter — Convert length, weight, temperature, data size, speed, and time units instantly.
+- Universal Converter — https://adopecanva.com/universal-converter — Convert between JSON, XML, CSV, and YAML.

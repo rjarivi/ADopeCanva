@@ -1,0 +1,28 @@
+{
+  "id": "images-to-pdf",
+  "title": "Images to PDF",
+  "description": "Combine PNG, JPG, and WebP images into a clean, reorderable PDF document locally.",
+  "category": "Docs",
+  "icon": "Images",
+  "popular": true,
+  "keywords": ["images to pdf", "jpg to pdf", "png to pdf", "combine images to pdf", "photo to pdf"],
+  "guideTitle": "How to convert images to PDF in your browser",
+  "guideContent": "Add one or more PNG, JPG, or WebP images, reorder pages, choose A4, US Letter, or Fit-to-Image sizing with optional margins, and export a standard PDF locally via pdf-lib.",
+  "faqs": [
+    {
+      "question": "Are my photos uploaded to a server?",
+      "answer": "Never. Image conversion and PDF assembly happen entirely inside your browser."
+    },
+    {
+      "question": "Can I reorder images before exporting?",
+      "answer": "Yes — use the arrow controls on any image card to adjust its page order."
+    }
+  ],
+  "specs": [
+    { "label": "Inputs", "value": "PNG, JPG, WebP" },
+    { "label": "Page Sizes", "value": "A4, Letter, Fit Image" },
+    { "label": "Engine", "value": "pdf-lib (On-Device)" }
+  ],
+  "privacyNotes": "Assembles PDFs locally in-memory with pdf-lib — 0 server uploads.",
+  "permissions": { "network": [] }
+}

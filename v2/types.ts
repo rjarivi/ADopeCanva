@@ -17,6 +17,7 @@ export enum ToolCategory {
   VIDEO = 'Video',
   AUDIO = 'Audio',
   IMAGE = 'Image',
+  DATA = 'Data',
   DOCS = 'Docs',
   TEXT = 'Text',
   DEV = 'Developer',

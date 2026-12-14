@@ -1,0 +1,22 @@
+{
+  "id": "css-effects-generator",
+  "title": "CSS Shadow & Glass Generator",
+  "description": "Design CSS box-shadows, border-radius, and glassmorphism cards with instant CSS copy.",
+  "category": "Developer",
+  "icon": "Box",
+  "keywords": ["box shadow generator", "css shadow", "glassmorphism", "border radius", "css generator"],
+  "guideTitle": "How to generate CSS box-shadows and glassmorphism",
+  "guideContent": "Tune horizontal/vertical offset, blur, spread, shadow opacity, border-radius, and backdrop blur with live visual feedback, then copy the generated CSS rule in one click.",
+  "faqs": [
+    {
+      "question": "Can I use the generated CSS in Tailwind or vanilla CSS?",
+      "answer": "Yes — the output provides standard CSS properties compatible with every modern browser."
+    }
+  ],
+  "specs": [
+    { "label": "Controls", "value": "Shadow, Radius, Backdrop Blur" },
+    { "label": "Output", "value": "Copyable CSS Rule" }
+  ],
+  "privacyNotes": "Pure CSS generator — runs locally in your browser.",
+  "permissions": { "network": [] }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "local-transcribe",
+  "title": "Local Transcribe (Whisper)",
+  "description": "Transcribe audio and video to text, SRT, and VTT 100% locally using OpenAI Whisper in your browser.",
+  "category": "Audio",
+  "icon": "Captions",
+  "popular": true,
+  "keywords": ["transcribe", "whisper", "speech to text", "subtitles", "srt generator", "offline transcription"],
+  "guideTitle": "How to transcribe audio and video privately in your browser",
+  "guideContent": "Select a Whisper ONNX model (Tiny or Base), add any audio or video file, and transcribe locally using WebAssembly/WebGPU. Your model downloads once and caches in your browser — your audio and video files are never uploaded to any server.",
+  "faqs": [
+    {
+      "question": "Are my recordings or videos uploaded to a server?",
+      "answer": "Never. Once the open-source Whisper ONNX model is cached in your browser, transcription runs 100% offline on your device."
+    },
+    {
+      "question": "What subtitle formats can I export?",
+      "answer": "You can copy plain text or download .txt, .srt, and .vtt subtitle files with timestamps."
+    }
+  ],
+  "specs": [
+    { "label": "Models", "value": "Whisper Tiny / Base (Open Source)" },
+    { "label": "Exports", "value": "TXT, SRT, VTT" },
+    { "label": "Privacy", "value": "0 Media Uploads" }
+  ],
+  "privacyNotes": "Downloads open-source Whisper ONNX weights once to browser cache; audio/video never leaves your device.",
+  "permissions": {
+    "network": [
+      "huggingface.co",
+      "cdn-lfs.huggingface.co",
+      "hf.co",
+      "cdn.jsdelivr.net"
+    ],
+    "npm": []
+  }
+}

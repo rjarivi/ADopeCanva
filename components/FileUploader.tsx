@@ -56,9 +56,21 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
     }
   };
 
-  // Paste-from-clipboard support: route image files pasted anywhere
+  // Paste-from-clipboard support: route matching files pasted anywhere
   // (while this component is mounted) through the same onSelect flow.
   useEffect(() => {
+    const matchesAccept = (file: File): boolean => {
+      if (!accept || accept === '*' || accept === '*/*') return true;
+      const tokens = accept.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
+      const mime = file.type.toLowerCase();
+      const name = file.name.toLowerCase();
+      return tokens.some((tok) => {
+        if (tok.startsWith('.')) return name.endsWith(tok);
+        if (tok.endsWith('/*')) return mime.startsWith(tok.slice(0, -1));
+        return mime === tok;
+      });
+    };
+
     const handlePaste = (e: ClipboardEvent) => {
       // Don't hijack paste inside focused text inputs
       const target = e.target as HTMLElement | null;
@@ -66,23 +78,23 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
 
       const items = e.clipboardData?.items;
       if (!items) return;
-      const imageFiles: File[] = [];
+      const pastedFiles: File[] = [];
       for (let i = 0; i < items.length; i++) {
         const item = items[i];
-        if (item.kind === 'file' && item.type.startsWith('image/')) {
+        if (item.kind === 'file') {
           const f = item.getAsFile();
-          if (f) imageFiles.push(f);
+          if (f && matchesAccept(f)) pastedFiles.push(f);
         }
       }
-      if (imageFiles.length > 0) {
+      if (pastedFiles.length > 0) {
         e.preventDefault();
-        handleFiles(imageFiles);
+        handleFiles(pastedFiles);
       }
     };
     window.addEventListener('paste', handlePaste);
     return () => window.removeEventListener('paste', handlePaste);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [multiple, onFileSelect, onFilesSelect]);
+  }, [accept, multiple, onFileSelect, onFilesSelect]);
 
   const handleFiles = (files: File[]) => {
     if (!multiple && files.length > 1) {

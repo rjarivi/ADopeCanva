@@ -1,0 +1,28 @@
+{
+  "id": "zip-studio",
+  "title": "ZIP Studio",
+  "description": "Create or extract ZIP archives right in your browser with zero server uploads.",
+  "category": "Docs",
+  "icon": "FileArchive",
+  "popular": true,
+  "keywords": ["zip extractor", "unzip online", "create zip", "zip archive", "compress files"],
+  "guideTitle": "How to create or extract ZIP archives locally",
+  "guideContent": "Add a .zip archive to browse and extract its contents, or add multiple files to bundle them into a compressed .zip archive. Everything runs in-memory with JSZip.",
+  "faqs": [
+    {
+      "question": "Are my archived files uploaded anywhere?",
+      "answer": "No. Archive reading and compression happen entirely inside your browser tab."
+    },
+    {
+      "question": "Can I extract a single file from a ZIP without downloading the rest?",
+      "answer": "Yes — browse the file list and click Download on any individual entry."
+    }
+  ],
+  "specs": [
+    { "label": "Modes", "value": "Extract & Create ZIP" },
+    { "label": "Engine", "value": "JSZip (In-Memory)" },
+    { "label": "Privacy", "value": "0 Server Bytes" }
+  ],
+  "privacyNotes": "Archives are unpacked and compressed in-memory via JSZip — nothing leaves your device.",
+  "permissions": { "network": [] }
+}

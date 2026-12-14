@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 import { Select } from '../../components/ui/Select';
 import { SegmentedControl } from '../../components/ui/SegmentedControl';
@@ -1504,6 +1505,13 @@ export const QuickVideoEditor: React.FC = () => {
                                     )}
                                 </div>
                             )}
+                            <Link
+                                to="/video-editor"
+                                className="mt-3 w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-zinc-950/80 border border-white/[0.08] hover:border-indigo-500/40 text-[11px] font-semibold text-zinc-300 hover:text-white transition-all"
+                            >
+                                <Layers size={12} className="text-indigo-400" />
+                                <span>Open Full Timeline Editor →</span>
+                            </Link>
                         </div>
                     </div>
                 )}

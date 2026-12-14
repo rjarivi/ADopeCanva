@@ -1,7 +1,7 @@
 // GENERATED — do not edit. Run `npm run registry:build`.
 // Source of truth: tools/<id>/manifest.json + tools/<id>/index.tsx
 import { lazy, createElement } from 'react';
-import { ArrowRightLeft, AudioWaveform, ChefHat, Code, Crop, Edit3, Eraser, EyeOff, FileAudio, FileCode2, FileDown, FileJson, FileSearch, FileSpreadsheet, FileText, FileVideo, Film, GitCompare, Image as ImageIcon, Layers, ListMusic, Maximize2, Minimize2, MonitorDown, Music, Palette, PenTool, Pipette, QrCode, RefreshCcw, Scissors, Smartphone, SplitSquareHorizontal, Stamp, Type, Video } from 'lucide-react';
+import { ArrowRightLeft, AudioLines, AudioWaveform, Binary, Box, Captions, ChefHat, Clock, Code, Contrast, Crop, Edit3, Eraser, EyeOff, FileArchive, FileAudio, FileCode2, FileDown, FileJson, FilePenLine, FileSearch, FileSpreadsheet, FileText, FileVideo, Film, GitCompare, Image as ImageIcon, Images, Layers, ListMusic, Maximize2, Minimize2, MonitorDown, Music, Palette, PenTool, Pipette, QrCode, Receipt, RefreshCcw, Regex, Scale, Scissors, ShieldCheck, Smartphone, SplitSquareHorizontal, Stamp, Table2, Type, Video } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { MarkdownCreatorIcon } from '../components/icons/MarkdownCreatorIcon';
 import type { ToolItem } from '../types';
@@ -73,9 +73,25 @@ const imagesplitterTool = lazy(() => import('../tools/image-splitter/index'));
 const socialmockupcheckerTool = lazy(() => import('../tools/social-mockup-checker/index'));
 const paletteextractorTool = lazy(() => import('../tools/palette-extractor/index'));
 const exifstripperTool = lazy(() => import('../tools/exif-stripper/index'));
+const base64urltoolkitTool = lazy(() => import('../tools/base64-url-toolkit/index'));
+const csseffectsgeneratorTool = lazy(() => import('../tools/css-effects-generator/index'));
+const csvstudioTool = lazy(() => import('../tools/csv-studio/index'));
+const fileinspectorTool = lazy(() => import('../tools/file-inspector/index'));
+const imagestopdfTool = lazy(() => import('../tools/images-to-pdf/index'));
+const invoicegeneratorTool = lazy(() => import('../tools/invoice-generator/index'));
 const jsonformatterTool = lazy(() => import('../tools/json-formatter/index'));
+const localtranscribeTool = lazy(() => import('../tools/local-transcribe/index'));
+const localttsTool = lazy(() => import('../tools/local-tts/index'));
+const pdfeditorTool = lazy(() => import('../tools/pdf-editor/index'));
 const qrgeneratorTool = lazy(() => import('../tools/qr-generator/index'));
 const reciperunnerTool = lazy(() => import('../tools/recipe-runner/index'));
+const regextesterTool = lazy(() => import('../tools/regex-tester/index'));
+const securitytoolkitTool = lazy(() => import('../tools/security-toolkit/index'));
+const timestampuuidTool = lazy(() => import('../tools/timestamp-uuid/index'));
+const unitconverterTool = lazy(() => import('../tools/unit-converter/index'));
+const videoframeextractorTool = lazy(() => import('../tools/video-frame-extractor/index'));
+const wcagcontrastcheckerTool = lazy(() => import('../tools/wcag-contrast-checker/index'));
+const zipstudioTool = lazy(() => import('../tools/zip-studio/index'));
 
 export const GENERATED_TOOLS: ToolItem[] = [
     { ...{
@@ -710,7 +726,7 @@ export const GENERATED_TOOLS: ToolItem[] = [
         }
     ],
     "privacyNotes": "We prioritize data privacy. Spreadsheets often contain PII; our tool ensures it stays on your machine.",
-    "category": ToolCategory.DOCS
+    "category": ToolCategory.DATA
 }, icon: FileSpreadsheet, component: createElement(spreadsheettoolsTool) },
     { ...{
     "id": "gif-compressor",
@@ -2384,6 +2400,241 @@ export const GENERATED_TOOLS: ToolItem[] = [
     "category": ToolCategory.IMAGE
 }, icon: EyeOff, component: createElement(exifstripperTool) },
     { ...{
+    "id": "base64-url-toolkit",
+    "title": "Base64 & URL Toolkit",
+    "description": "Encode or decode Base64, Data URIs, URLs, and HTML entities locally in your browser.",
+    "popular": true,
+    "keywords": [
+        "base64 encoder",
+        "base64 decoder",
+        "url encoder",
+        "url decoder",
+        "html entities",
+        "file to base64"
+    ],
+    "guideTitle": "How to encode and decode Base64, URLs, and HTML entities",
+    "guideContent": "Switch between Base64, URL, and HTML Entity modes. Paste text to encode or decode UTF-8 safely, or add any file to generate a Base64 Data URI instantly on your device.",
+    "faqs": [
+        {
+            "question": "Does Base64 support Unicode/emoji?",
+            "answer": "Yes — text is encoded via TextEncoder/TextDecoder UTF-8 bytes so emojis and non-ASCII characters never break."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Modes",
+            "value": "Base64, URL, HTML Entities"
+        },
+        {
+            "label": "File Input",
+            "value": "File → Base64 Data URI"
+        },
+        {
+            "label": "Privacy",
+            "value": "0 Server Bytes"
+        }
+    ],
+    "privacyNotes": "All encoding and decoding happens in-memory with native browser APIs.",
+    "category": ToolCategory.DEV
+}, icon: Binary, component: createElement(base64urltoolkitTool) },
+    { ...{
+    "id": "css-effects-generator",
+    "title": "CSS Shadow & Glass Generator",
+    "description": "Design CSS box-shadows, border-radius, and glassmorphism cards with instant CSS copy.",
+    "keywords": [
+        "box shadow generator",
+        "css shadow",
+        "glassmorphism",
+        "border radius",
+        "css generator"
+    ],
+    "guideTitle": "How to generate CSS box-shadows and glassmorphism",
+    "guideContent": "Tune horizontal/vertical offset, blur, spread, shadow opacity, border-radius, and backdrop blur with live visual feedback, then copy the generated CSS rule in one click.",
+    "faqs": [
+        {
+            "question": "Can I use the generated CSS in Tailwind or vanilla CSS?",
+            "answer": "Yes — the output provides standard CSS properties compatible with every modern browser."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Controls",
+            "value": "Shadow, Radius, Backdrop Blur"
+        },
+        {
+            "label": "Output",
+            "value": "Copyable CSS Rule"
+        }
+    ],
+    "privacyNotes": "Pure CSS generator — runs locally in your browser.",
+    "category": ToolCategory.DEV
+}, icon: Box, component: createElement(csseffectsgeneratorTool) },
+    { ...{
+    "id": "csv-studio",
+    "title": "CSV Studio",
+    "description": "Profile, clean, deduplicate, and chart CSV/TSV files right in your browser.",
+    "popular": true,
+    "keywords": [
+        "csv editor",
+        "csv cleaner",
+        "csv chart",
+        "tsv",
+        "deduplicate csv",
+        "csv to json"
+    ],
+    "guideTitle": "How to clean and chart CSV files in your browser",
+    "guideContent": "Add any CSV or TSV file to inspect column types, missing values, and duplicate rows. Use one-click cleaning actions like Trim Whitespace, Remove Duplicates, or Find & Replace, visualize columns as Bar, Line, or Pie charts, and export clean CSV, TSV, or JSON.",
+    "faqs": [
+        {
+            "question": "Is my CSV data uploaded to a server?",
+            "answer": "Never. Parsing, cleaning, charting, and exporting all run locally in your browser memory."
+        },
+        {
+            "question": "Can I export charts from my CSV?",
+            "answer": "Yes — switch to the Chart tab to build Bar, Line, or Pie charts and export them as SVG or PNG."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Formats",
+            "value": "CSV, TSV, JSON"
+        },
+        {
+            "label": "Charts",
+            "value": "Bar, Line, Pie (SVG/PNG)"
+        },
+        {
+            "label": "Privacy",
+            "value": "100% On-Device"
+        }
+    ],
+    "privacyNotes": "Parsed and transformed locally with PapaParse — nothing leaves your device.",
+    "category": ToolCategory.DATA
+}, icon: Table2, component: createElement(csvstudioTool) },
+    { ...{
+    "id": "file-inspector",
+    "title": "File Inspector",
+    "description": "Inspect magic bytes, hex dump, SHA-256 checksum, and metadata for any file locally.",
+    "keywords": [
+        "file inspector",
+        "magic bytes",
+        "hex viewer",
+        "file signature",
+        "sha256",
+        "mime detector"
+    ],
+    "guideTitle": "How to inspect file signatures and metadata",
+    "guideContent": "Add any file to read its first bytes (magic signature), inspect a clean hex/ASCII dump, verify its true format regardless of extension, and compute its SHA-256 fingerprint locally.",
+    "faqs": [
+        {
+            "question": "Why check magic bytes instead of the file extension?",
+            "answer": "File extensions can be renamed or missing. Magic bytes reveal the true binary signature (e.g. PDF, PNG, ZIP, MP4, ELF)."
+        },
+        {
+            "question": "Does this send my file anywhere?",
+            "answer": "Never. Only your browser reads the file slice and computes the checksum."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Hex View",
+            "value": "First 512 bytes + ASCII"
+        },
+        {
+            "label": "Checksum",
+            "value": "SHA-256 (WebCrypto)"
+        },
+        {
+            "label": "Privacy",
+            "value": "0 Server Bytes"
+        }
+    ],
+    "privacyNotes": "Reads file bytes locally with File.slice and crypto.subtle.digest.",
+    "category": ToolCategory.DEV
+}, icon: FileSearch, component: createElement(fileinspectorTool) },
+    { ...{
+    "id": "images-to-pdf",
+    "title": "Images to PDF",
+    "description": "Combine PNG, JPG, and WebP images into a clean, reorderable PDF document locally.",
+    "popular": true,
+    "keywords": [
+        "images to pdf",
+        "jpg to pdf",
+        "png to pdf",
+        "combine images to pdf",
+        "photo to pdf"
+    ],
+    "guideTitle": "How to convert images to PDF in your browser",
+    "guideContent": "Add one or more PNG, JPG, or WebP images, reorder pages, choose A4, US Letter, or Fit-to-Image sizing with optional margins, and export a standard PDF locally via pdf-lib.",
+    "faqs": [
+        {
+            "question": "Are my photos uploaded to a server?",
+            "answer": "Never. Image conversion and PDF assembly happen entirely inside your browser."
+        },
+        {
+            "question": "Can I reorder images before exporting?",
+            "answer": "Yes — use the arrow controls on any image card to adjust its page order."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Inputs",
+            "value": "PNG, JPG, WebP"
+        },
+        {
+            "label": "Page Sizes",
+            "value": "A4, Letter, Fit Image"
+        },
+        {
+            "label": "Engine",
+            "value": "pdf-lib (On-Device)"
+        }
+    ],
+    "privacyNotes": "Assembles PDFs locally in-memory with pdf-lib — 0 server uploads.",
+    "category": ToolCategory.DOCS
+}, icon: Images, component: createElement(imagestopdfTool) },
+    { ...{
+    "id": "invoice-generator",
+    "title": "Invoice Generator",
+    "description": "Create clean PDF invoices and receipts with tax, discounts, and line items in your browser.",
+    "popular": true,
+    "keywords": [
+        "invoice maker",
+        "pdf invoice",
+        "receipt generator",
+        "freelance invoice",
+        "bill generator"
+    ],
+    "guideTitle": "How to generate a PDF invoice privately",
+    "guideContent": "Fill in your business details, client info, line items, and optional tax or discount rates. Preview the formatted invoice live and export a crisp A4 PDF directly in your browser.",
+    "faqs": [
+        {
+            "question": "Is there any watermark on the exported PDF?",
+            "answer": "Never. Exported invoices are 100% watermark-free and free for unlimited use."
+        },
+        {
+            "question": "Are my client or financial details saved on a server?",
+            "answer": "No — everything is rendered locally via jsPDF and stays on your device."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Output",
+            "value": "A4 PDF (jsPDF)"
+        },
+        {
+            "label": "Currencies",
+            "value": "USD, EUR, GBP, INR"
+        },
+        {
+            "label": "Watermarks",
+            "value": "None"
+        }
+    ],
+    "privacyNotes": "PDF generation runs locally via jsPDF — zero client data leaves your browser.",
+    "category": ToolCategory.DOCS
+}, icon: Receipt, component: createElement(invoicegeneratorTool) },
+    { ...{
     "id": "json-formatter",
     "title": "JSON Formatter",
     "description": "Validate, format, and sort JSON with error positions.",
@@ -2414,8 +2665,134 @@ export const GENERATED_TOOLS: ToolItem[] = [
         }
     ],
     "privacyNotes": "Parses in-memory with native JSON APIs — nothing leaves your machine.",
-    "category": ToolCategory.DEV
+    "category": ToolCategory.DATA
 }, icon: FileJson, component: createElement(jsonformatterTool) },
+    { ...{
+    "id": "local-transcribe",
+    "title": "Local Transcribe (Whisper)",
+    "description": "Transcribe audio and video to text, SRT, and VTT 100% locally using OpenAI Whisper in your browser.",
+    "popular": true,
+    "keywords": [
+        "transcribe",
+        "whisper",
+        "speech to text",
+        "subtitles",
+        "srt generator",
+        "offline transcription"
+    ],
+    "guideTitle": "How to transcribe audio and video privately in your browser",
+    "guideContent": "Select a Whisper ONNX model (Tiny or Base), add any audio or video file, and transcribe locally using WebAssembly/WebGPU. Your model downloads once and caches in your browser — your audio and video files are never uploaded to any server.",
+    "faqs": [
+        {
+            "question": "Are my recordings or videos uploaded to a server?",
+            "answer": "Never. Once the open-source Whisper ONNX model is cached in your browser, transcription runs 100% offline on your device."
+        },
+        {
+            "question": "What subtitle formats can I export?",
+            "answer": "You can copy plain text or download .txt, .srt, and .vtt subtitle files with timestamps."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Models",
+            "value": "Whisper Tiny / Base (Open Source)"
+        },
+        {
+            "label": "Exports",
+            "value": "TXT, SRT, VTT"
+        },
+        {
+            "label": "Privacy",
+            "value": "0 Media Uploads"
+        }
+    ],
+    "privacyNotes": "Downloads open-source Whisper ONNX weights once to browser cache; audio/video never leaves your device.",
+    "category": ToolCategory.AUDIO
+}, icon: Captions, component: createElement(localtranscribeTool) },
+    { ...{
+    "id": "local-tts",
+    "title": "Local Text to Speech",
+    "description": "Generate natural speech and downloadable WAV audio 100% locally using SpeechT5 ONNX or system voices.",
+    "popular": true,
+    "keywords": [
+        "text to speech",
+        "tts",
+        "speecht5",
+        "offline tts",
+        "voice generator",
+        "wav generator"
+    ],
+    "guideTitle": "How to generate speech locally in your browser",
+    "guideContent": "Type or paste your script, pick either Instant Local System Voices or the downloadable SpeechT5 Neural ONNX model (cached in your browser), preview speech, and export a clean .wav file without uploading any text to a server.",
+    "faqs": [
+        {
+            "question": "Does it send my script to any cloud TTS API?",
+            "answer": "Never. Both the SpeechT5 ONNX neural model and system speech synthesis run 100% locally on your device."
+        },
+        {
+            "question": "Can I download the generated audio?",
+            "answer": "Yes — the SpeechT5 Neural mode synthesizes a standard 16 kHz WAV file you can play and download immediately."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Neural Model",
+            "value": "SpeechT5 + HiFi-GAN (ONNX)"
+        },
+        {
+            "label": "Output",
+            "value": "16 kHz WAV Audio"
+        },
+        {
+            "label": "Privacy",
+            "value": "100% On-Device"
+        }
+    ],
+    "privacyNotes": "Downloads open-source SpeechT5 ONNX weights once to browser cache; text never leaves your device.",
+    "category": ToolCategory.AUDIO
+}, icon: AudioLines, component: createElement(localttsTool) },
+    { ...{
+    "id": "pdf-editor",
+    "title": "PDF Editor",
+    "description": "Annotate, draw, add text, sign, reorder, rotate, and export PDFs right in your browser.",
+    "popular": true,
+    "keywords": [
+        "pdf editor",
+        "edit pdf",
+        "sign pdf",
+        "annotate pdf",
+        "draw on pdf",
+        "add text to pdf"
+    ],
+    "guideTitle": "How to edit and sign PDFs in your browser",
+    "guideContent": "Add any PDF or start from a blank A4 page. Use the toolbar to draw with Pen or Highlighter, place Text boxes, draw Shapes or Arrows, stamp a handwritten Signature, insert Images, reorder or rotate pages, edit PDF metadata, and export a standard PDF locally.",
+    "faqs": [
+        {
+            "question": "Are my PDFs uploaded to a server?",
+            "answer": "Never. Pages are rendered with PDF.js and compiled with pdf-lib entirely inside your browser."
+        },
+        {
+            "question": "Can I sign a PDF without printing it?",
+            "answer": "Yes — click Sign in the toolbar, draw your signature on the pad, and click anywhere on the page to place it."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Tools",
+            "value": "Draw, Highlight, Text, Shapes, Sign, Image"
+        },
+        {
+            "label": "Pages",
+            "value": "Reorder, Rotate, Add Blank, Delete"
+        },
+        {
+            "label": "Engine",
+            "value": "PDF.js + pdf-lib (On-Device)"
+        }
+    ],
+    "privacyNotes": "Rendered and exported 100% locally via PDF.js and pdf-lib — zero server uploads.",
+    "category": ToolCategory.DOCS
+}, icon: FilePenLine, component: createElement(pdfeditorTool) },
     { ...{
     "id": "qr-generator",
     "title": "QR Generator",
@@ -2495,4 +2872,266 @@ export const GENERATED_TOOLS: ToolItem[] = [
     ],
     "category": ToolCategory.DEV
 }, icon: ChefHat, component: createElement(reciperunnerTool) },
+    { ...{
+    "id": "regex-tester",
+    "title": "Regex Tester",
+    "description": "Test regular expressions with live match highlighting, capture groups, and replace preview.",
+    "popular": true,
+    "keywords": [
+        "regex tester",
+        "regular expression",
+        "regex debugger",
+        "regex replace",
+        "capture groups"
+    ],
+    "guideTitle": "How to test and debug regular expressions",
+    "guideContent": "Enter a pattern and flags (g, i, m, s), test against sample text with real-time match highlighting, inspect capture groups and indices, or preview string replacements locally.",
+    "faqs": [
+        {
+            "question": "Which regex engine does it use?",
+            "answer": "It uses your browser's native ECMAScript RegExp engine with full Unicode and lookbehind support."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Flags",
+            "value": "g, i, m, s, u"
+        },
+        {
+            "label": "Presets",
+            "value": "Email, URL, IPv4, Date, Hex"
+        },
+        {
+            "label": "Privacy",
+            "value": "100% On-Device"
+        }
+    ],
+    "privacyNotes": "Evaluated locally with native JavaScript RegExp — zero server requests.",
+    "category": ToolCategory.DEV
+}, icon: Regex, component: createElement(regextesterTool) },
+    { ...{
+    "id": "security-toolkit",
+    "title": "Security Toolkit",
+    "description": "Generate high-entropy passwords, decode JWT tokens, and compute SHA/HMAC hashes locally.",
+    "popular": true,
+    "keywords": [
+        "password generator",
+        "jwt decoder",
+        "sha256 hash",
+        "hmac",
+        "passphrase",
+        "entropy"
+    ],
+    "guideTitle": "How to use the On-Device Security Toolkit",
+    "guideContent": "Switch between Password Generator, JWT Decoder, and Hash/HMAC Generator. Every random byte, token decode, and cryptographic digest is computed locally via the browser Web Crypto API.",
+    "faqs": [
+        {
+            "question": "Are my passwords or JWT tokens sent anywhere?",
+            "answer": "Never. Generation uses window.crypto.getRandomValues and hashing uses crypto.subtle — zero network requests."
+        },
+        {
+            "question": "Can I hash a local file?",
+            "answer": "Yes — in the Hash tab, add any file to compute its SHA-256, SHA-512, SHA-384, or SHA-1 checksum."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Entropy",
+            "value": "crypto.getRandomValues"
+        },
+        {
+            "label": "Hashes",
+            "value": "SHA-1/256/384/512, HMAC"
+        },
+        {
+            "label": "Privacy",
+            "value": "100% Offline WebCrypto"
+        }
+    ],
+    "privacyNotes": "Uses native Web Crypto API (getRandomValues & subtle.digest) — zero network traffic.",
+    "category": ToolCategory.DEV
+}, icon: ShieldCheck, component: createElement(securitytoolkitTool) },
+    { ...{
+    "id": "timestamp-uuid",
+    "title": "Timestamp & UUID Suite",
+    "description": "Convert Unix timestamps, generate bulk UUID v4 / NanoIDs, and explain cron expressions.",
+    "popular": true,
+    "keywords": [
+        "unix timestamp",
+        "epoch converter",
+        "uuid generator",
+        "nanoid",
+        "cron explainer"
+    ],
+    "guideTitle": "How to convert Unix timestamps and generate UUIDs",
+    "guideContent": "Convert Unix epoch seconds or milliseconds to ISO-8601, UTC, and local dates, generate bulk cryptographic UUID v4 or NanoID strings, and decode standard 5-field cron schedules.",
+    "faqs": [
+        {
+            "question": "Are generated UUIDs cryptographically random?",
+            "answer": "Yes — UUIDs use native crypto.randomUUID() and NanoIDs use crypto.getRandomValues()."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Timestamps",
+            "value": "Seconds / Milliseconds / ISO"
+        },
+        {
+            "label": "IDs",
+            "value": "UUID v4 & NanoID (Bulk)"
+        },
+        {
+            "label": "Cron",
+            "value": "5-Field Human Explainer"
+        }
+    ],
+    "privacyNotes": "Runs 100% locally with Web Crypto and native Intl.DateTimeFormat.",
+    "category": ToolCategory.DEV
+}, icon: Clock, component: createElement(timestampuuidTool) },
+    { ...{
+    "id": "unit-converter",
+    "title": "Unit Converter",
+    "description": "Convert length, weight, temperature, data size, speed, and time units instantly.",
+    "keywords": [
+        "unit converter",
+        "bytes to mb",
+        "celsius to fahrenheit",
+        "kg to lbs",
+        "km to miles"
+    ],
+    "guideTitle": "How to convert everyday and engineering units",
+    "guideContent": "Select a category (Length, Weight, Temperature, Data Size, Speed, or Time), enter a value, and see instant conversions across all units in real time.",
+    "faqs": [
+        {
+            "question": "Does Data Size support both KB/MB and KiB/MiB?",
+            "answer": "It uses standard 1024-byte binary multiples (Bytes, KB, MB, GB, TB) plus bits."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Categories",
+            "value": "6 (Length, Weight, Temp, Data, Speed, Time)"
+        },
+        {
+            "label": "Execution",
+            "value": "Instant Client-Side Math"
+        }
+    ],
+    "privacyNotes": "Pure in-memory math — zero network traffic.",
+    "category": ToolCategory.DEV
+}, icon: Scale, component: createElement(unitconverterTool) },
+    { ...{
+    "id": "video-frame-extractor",
+    "title": "Video Frame Extractor",
+    "description": "Grab crisp PNG/JPG frames from any video and generate a thumbnail contact sheet instantly.",
+    "popular": true,
+    "keywords": [
+        "video frame extractor",
+        "thumbnail sheet",
+        "contact sheet",
+        "video to png",
+        "extract frames"
+    ],
+    "guideTitle": "How to extract video frames and thumbnail sheets",
+    "guideContent": "Add any MP4, WebM, or MOV video. Scrub to any exact timestamp to grab a full-resolution PNG or JPG frame, or switch to Thumbnail Sheet to generate a custom grid contact sheet with timestamps — 0ms startup with native browser video decoding.",
+    "faqs": [
+        {
+            "question": "Does this require downloading an engine?",
+            "answer": "No — it uses your browser's native hardware-accelerated video decoder and Canvas API for instant frame grabs."
+        },
+        {
+            "question": "Are my videos uploaded anywhere?",
+            "answer": "Never. Everything runs locally in your browser tab."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Output",
+            "value": "PNG / JPG Frames & Contact Sheet"
+        },
+        {
+            "label": "Grids",
+            "value": "3×3, 4×3, 4×4, 5×4"
+        },
+        {
+            "label": "Startup",
+            "value": "Instant (Native Video)"
+        }
+    ],
+    "privacyNotes": "Decoded locally with HTMLVideoElement + Canvas — 0 server bytes.",
+    "category": ToolCategory.VIDEO
+}, icon: Film, component: createElement(videoframeextractorTool) },
+    { ...{
+    "id": "wcag-contrast-checker",
+    "title": "WCAG Contrast Checker",
+    "description": "Check foreground and background color contrast ratios against WCAG AA and AAA standards.",
+    "keywords": [
+        "wcag contrast",
+        "color contrast checker",
+        "accessibility",
+        "a11y",
+        "aa aaa contrast"
+    ],
+    "guideTitle": "How to check WCAG 2.1 color contrast",
+    "guideContent": "Pick or paste foreground and background HEX colors to compute the exact WCAG 2.1 relative luminance contrast ratio, inspect AA/AAA pass/fail badges for normal and large text, and preview live UI components.",
+    "faqs": [
+        {
+            "question": "What contrast ratio is required for WCAG AA?",
+            "answer": "4.5:1 for normal text and 3:1 for large text (18pt+ or 14pt+ bold) or UI components."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Standard",
+            "value": "WCAG 2.1 (AA & AAA)"
+        },
+        {
+            "label": "Preview",
+            "value": "Normal, Large & UI Controls"
+        }
+    ],
+    "privacyNotes": "Computed locally using relative luminance math.",
+    "category": ToolCategory.IMAGE
+}, icon: Contrast, component: createElement(wcagcontrastcheckerTool) },
+    { ...{
+    "id": "zip-studio",
+    "title": "ZIP Studio",
+    "description": "Create or extract ZIP archives right in your browser with zero server uploads.",
+    "popular": true,
+    "keywords": [
+        "zip extractor",
+        "unzip online",
+        "create zip",
+        "zip archive",
+        "compress files"
+    ],
+    "guideTitle": "How to create or extract ZIP archives locally",
+    "guideContent": "Add a .zip archive to browse and extract its contents, or add multiple files to bundle them into a compressed .zip archive. Everything runs in-memory with JSZip.",
+    "faqs": [
+        {
+            "question": "Are my archived files uploaded anywhere?",
+            "answer": "No. Archive reading and compression happen entirely inside your browser tab."
+        },
+        {
+            "question": "Can I extract a single file from a ZIP without downloading the rest?",
+            "answer": "Yes — browse the file list and click Download on any individual entry."
+        }
+    ],
+    "specs": [
+        {
+            "label": "Modes",
+            "value": "Extract & Create ZIP"
+        },
+        {
+            "label": "Engine",
+            "value": "JSZip (In-Memory)"
+        },
+        {
+            "label": "Privacy",
+            "value": "0 Server Bytes"
+        }
+    ],
+    "privacyNotes": "Archives are unpacked and compressed in-memory via JSZip — nothing leaves your device.",
+    "category": ToolCategory.DOCS
+}, icon: FileArchive, component: createElement(zipstudioTool) },
 ];

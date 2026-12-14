@@ -1,0 +1,28 @@
+{
+  "id": "video-frame-extractor",
+  "title": "Video Frame Extractor",
+  "description": "Grab crisp PNG/JPG frames from any video and generate a thumbnail contact sheet instantly.",
+  "category": "Video",
+  "icon": "Film",
+  "popular": true,
+  "keywords": ["video frame extractor", "thumbnail sheet", "contact sheet", "video to png", "extract frames"],
+  "guideTitle": "How to extract video frames and thumbnail sheets",
+  "guideContent": "Add any MP4, WebM, or MOV video. Scrub to any exact timestamp to grab a full-resolution PNG or JPG frame, or switch to Thumbnail Sheet to generate a custom grid contact sheet with timestamps — 0ms startup with native browser video decoding.",
+  "faqs": [
+    {
+      "question": "Does this require downloading an engine?",
+      "answer": "No — it uses your browser's native hardware-accelerated video decoder and Canvas API for instant frame grabs."
+    },
+    {
+      "question": "Are my videos uploaded anywhere?",
+      "answer": "Never. Everything runs locally in your browser tab."
+    }
+  ],
+  "specs": [
+    { "label": "Output", "value": "PNG / JPG Frames & Contact Sheet" },
+    { "label": "Grids", "value": "3×3, 4×3, 4×4, 5×4" },
+    { "label": "Startup", "value": "Instant (Native Video)" }
+  ],
+  "privacyNotes": "Decoded locally with HTMLVideoElement + Canvas — 0 server bytes.",
+  "permissions": { "network": [] }
+}
