@@ -14,6 +14,36 @@ interface ChangeEntry {
 
 const CHANGES: ChangeEntry[] = [
     {
+        version: '1.27.0',
+        date: 'Dec 14, 2026',
+        items: [
+            {
+                icon: Eraser,
+                title: '100% Local AI Background Remover (Zero API Keys)',
+                description: 'Replaced cloud API keys with on-device ONNX inference via @huggingface/transformers (Bria RMBG-1.4, Open RMBG Apache-2.0, and MODNet) cached directly in browser storage. Added live download/cache status bar, custom design-system model selector, solid/image backdrops, Edge Refine alpha cleanup, Drop Shadow, one-click Copy PNG, WEBP/JPG export, and pixel-accurate object-contain Erase/Restore brush.',
+                type: 'feature'
+            },
+            {
+                icon: Scissors,
+                title: 'Timeline Video Editor (/video-editor), Frame Extractor, Local Transcribe & TTS',
+                description: 'Launched a multi-track Video Editor with background filmstrip frame thumbnails, thin-line trim handles, Ripple Delete & clickable gap closing, Canvas framing, Zoom Regions with Center-Point crosshair picker, and Timed Subtitles with .srt/.vtt import. Added Local Transcribe (Whisper ONNX), Local Text-to-Speech (SpeechT5 ONNX), and Video Frame Extractor.',
+                type: 'feature'
+            },
+            {
+                icon: Stamp,
+                title: 'PDF Editor Stamp & Watermark, Drag/Resize & Live Text Compare',
+                description: 'Added Stamp & Watermark controls (presets, color, size, opacity, angle, page ranges, live preview, and pdf-lib export), drag-to-move and corner resize for placed signatures/images/text, and a custom modal replacing browser prompts. Upgraded Text Compare with horizontal checkboxes (Ignore Case, Ignore Spaces, Ignore Blank Lines, Word Diff) and Live Split diffing.',
+                type: 'update'
+            },
+            {
+                icon: Layers,
+                title: 'Cleaner Header Navigation & Data Category Fix',
+                description: 'Streamlined top category tabs by removing numeric count badges and shortening Developer to Dev, and added dedicated Data category metadata so /category/data displays Data tools accurately.',
+                type: 'fix'
+            }
+        ]
+    },
+    {
         version: '1.26.0',
         date: 'Dec 13, 2026',
         items: [
