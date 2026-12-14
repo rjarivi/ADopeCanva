@@ -49,6 +49,22 @@ export default defineConfig(({ mode }) => {
           });
         },
       },
+      {
+        name: 'strip-oversized-wasm',
+        generateBundle(_options, bundle) {
+          const MAX_PAGES_BYTES = 24 * 1024 * 1024;
+          for (const [fileName, asset] of Object.entries(bundle)) {
+            if (fileName.endsWith('.wasm') && asset.type === 'asset') {
+              const size = typeof asset.source === 'string'
+                ? Buffer.byteLength(asset.source)
+                : asset.source.byteLength;
+              if (size > MAX_PAGES_BYTES) {
+                delete bundle[fileName];
+              }
+            }
+          }
+        },
+      },
     ],
     build: {
       outDir: path.resolve(__dirname, '../dist'),

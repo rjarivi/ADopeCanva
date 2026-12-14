@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { pipeline } from '@huggingface/transformers';
+import { configureLocalAiRuntime } from '../../utils/localAi';
+configureLocalAiRuntime();
 import { AudioLines, Play, Square, Download, Loader2, Cpu, Volume2, ShieldCheck } from 'lucide-react';
 
 const NEURAL_VOICES = [

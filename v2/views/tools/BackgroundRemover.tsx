@@ -1,6 +1,7 @@
 /// <reference lib="dom" />
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { pipeline, AutoModel, AutoProcessor, RawImage } from '@huggingface/transformers';
+import { configureLocalAiRuntime } from '../../utils/localAi';
 import { Button } from '../../components/ui/Button';
 import { Select } from '../../components/ui/Select';
 import { FileData } from '../../types';
@@ -183,6 +184,7 @@ export const BackgroundRemover: React.FC = () => {
     const t0 = performance.now();
 
     try {
+      configureLocalAiRuntime();
       const onProgress = (info: { status?: string; progress?: number }) => {
         if (typeof info?.progress === 'number') {
           setProgress(Math.round(info.progress));

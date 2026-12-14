@@ -1,5 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { pipeline } from '@huggingface/transformers';
+import { configureLocalAiRuntime } from '../../utils/localAi';
+configureLocalAiRuntime();
 import { Captions, Zap, ShieldCheck, Download, Copy, Check, Loader2, RotateCcw, Cpu } from 'lucide-react';
 import { ToolShell } from '../../components/ToolShell';
 import { useToolFile } from '../../hooks/useToolFile';
