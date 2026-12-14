@@ -9,6 +9,7 @@ import {
 import { PendingFileProvider } from './contexts/PendingFileContext';
 import { LocalPrivacyBadge } from './components/LocalPrivacyBadge';
 import { BuyMeCoffee } from './components/BuyMeCoffee';
+import { OpenSourceToast } from './components/OpenSourceToast';
 import { Settings } from './views/Settings';
 import { getWideTools, setWideTools, getFavorites, PREFS_EVENT } from './utils/localPrefs';
 import { preloadFFmpeg } from './utils/ffmpeg';
@@ -361,11 +362,20 @@ const App = () => {
 
                                 <div className="relative z-10 flex items-center justify-between gap-10">
                                     <div className="max-w-xl">
+                                        <a
+                                            href="https://github.com/rjarivi/ADopeCanva"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-[10px] font-bold uppercase tracking-widest text-indigo-300 hover:border-indigo-400/50 transition-colors mb-3"
+                                        >
+                                            <Code size={11} aria-hidden="true" />
+                                            <span>100% Open Source · MIT</span>
+                                        </a>
                                         <h1 className="text-2xl md:text-3xl font-bold font-unbounded text-white mb-2 tracking-tight">
                                             Design &amp; media workbench
                                         </h1>
                                         <p className="text-zinc-400 text-sm mb-5 leading-relaxed">
-                                            Layers, vector exports, color palettes, mockups, and fast format conversion — running in your browser with zero server uploads.
+                                            Open-source layers, vector exports, local AI, color palettes, mockups, and fast format conversion — running in your browser with zero server uploads.
                                         </p>
                                         <div className="flex flex-wrap items-center gap-3">
                                             <Link
@@ -375,6 +385,15 @@ const App = () => {
                                             >
                                                 Open Image Editor
                                             </Link>
+                                            <a
+                                                href="https://github.com/rjarivi/ADopeCanva"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-zinc-200 bg-zinc-950/70 border border-white/10 hover:border-indigo-500/40 hover:text-white active:scale-[0.97] transition-[background-color,border-color,color,transform] duration-150 ease-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                                            >
+                                                <Star size={14} className="text-amber-400 fill-amber-400" aria-hidden="true" />
+                                                <span>Star on GitHub</span>
+                                            </a>
                                             <button
                                                 type="button"
                                                 onClick={() => setCommandOpen(true)}
@@ -670,6 +689,7 @@ const App = () => {
             )}
 
             {!isCanvasMode && !isStudioMode && !toolFocused && <BuyMeCoffee variant="floating" />}
+            {!isCanvasMode && !isStudioMode && !toolFocused && <OpenSourceToast />}
             <CommandPalette isOpen={commandOpen} onClose={() => setCommandOpen(false)} tools={TOOLS} />
         </div>
         </FocusedModeCtx.Provider>

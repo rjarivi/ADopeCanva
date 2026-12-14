@@ -27,8 +27,8 @@ const note = (kind, file, line, msg) => {
 //    names (e.g. a missing icon import) ship as runtime ReferenceErrors.
 //    This gate catches them before deploy.
 try {
-    execSync('npx tsc --noEmit', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-    console.log('ok tsc --noEmit clean');
+    execSync('npx tsc -p v2/tsconfig.json --noEmit', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    console.log('ok tsc -p v2/tsconfig.json --noEmit clean');
 } catch (e) {
     const out = (e.stdout || '') + (e.stderr || '');
     for (const line of out.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 20)) {
