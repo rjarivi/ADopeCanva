@@ -25,6 +25,15 @@ function randomInt(max: number): number {
     return val % max;
 }
 
+function createSampleJwt(): string {
+    const encode = (value: Record<string, string | number>): string =>
+        btoa(JSON.stringify(value)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const iat = Math.floor(Date.now() / 1000);
+    const header = encode({ alg: 'none', typ: 'JWT' });
+    const payload = encode({ sub: 'demo', name: 'Demo User', iat, exp: iat + 3600 });
+    return `${header}.${payload}.`;
+}
+
 function decodeBase64Url(str: string): string {
     const padded = str.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(str.length / 4) * 4, '=');
     const bytes = Uint8Array.from(atob(padded), (c) => c.charCodeAt(0));
@@ -299,10 +308,10 @@ export default function SecurityToolkit() {
                                 <span className="text-xs font-bold uppercase tracking-widest text-zinc-400">Encoded JWT</span>
                                 <button
                                     type="button"
-                                    onClick={() => setJwtInput('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzQyIiwibmFtZSI6IkFkYW0gU21pdGgiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MzQwMDAwMDAsImV4cCI6MTk5OTk5OTk5OX0.signature_placeholder')}
+                                    onClick={() => setJwtInput(createSampleJwt())}
                                     className="text-[11px] text-indigo-400 hover:text-indigo-300"
                                 >
-                                    Load Sample
+                                    Load Unsigned Sample
                                 </button>
                             </div>
                             <textarea
